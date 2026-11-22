@@ -1,7 +1,7 @@
 # Wago facts
 
 Last synchronized: 2026-11-12
-Wago source commit: fba530d8c1fd6107e0db433cb77df4a002215eb0
+Wago source commit: 8c9b0a277e9f91ef7bc72eed355ff470ab340594
 Canonical JSON: https://wago.sh/data/facts.json
 
 ## Identity and release

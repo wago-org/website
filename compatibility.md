@@ -1,7 +1,7 @@
 # Wago compatibility and verification
 
 Last synchronized: 2026-11-12
-Wago source commit: 8c9b0a277e9f91ef7bc72eed355ff470ab340594
+Wago source commit: 743ec31e8b6da56d7efa6a36241678d63b72c012
 Canonical JSON: https://wago.sh/data/facts.json
 
 ## Public verification

@@ -1,7 +1,7 @@
 # Wago security and isolation status
 
 Last synchronized: 2026-11-12
-Wago source commit: 743ec31e8b6da56d7efa6a36241678d63b72c012
+Wago source commit: 28f95dd911df978ae360daa8452528a0026190bd
 Canonical JSON: https://wago.sh/data/facts.json
 
 ## Published controls

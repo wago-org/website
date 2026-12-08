@@ -1,7 +1,7 @@
 # Wago benchmark interpretation
 
 Last synchronized: 2026-11-12
-Wago source commit: bd9f7b90cf09994bec99ca9470f3090f1cec4db1
+Wago source commit: 25a59d50f50bfbe7f89cd5b17706fb767274274c
 Canonical JSON: https://wago.sh/data/facts.json
 
 ## Published data

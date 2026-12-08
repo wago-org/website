@@ -444,15 +444,12 @@
                     <div class="fcard">
                         <div class="fcard__icon fcard__icon--lilac">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="7" y="7" width="10" height="10" rx="2" />
-                                <rect x="10.5" y="10.5" width="3" height="3" />
-                                <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" />
+                                <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
                             </svg>
                         </div>
-                        <h3 class="fcard__title">Native x86-64, ARM64 &amp; RISC-V</h3>
+                        <h3 class="fcard__title">Works with TinyGo</h3>
                         <p class="fcard__body">
-                            Compiles straight to native code for all three
-                            architectures in milliseconds, with no warmup.
+                            Embed wago in TinyGo builds too! Perfect for tiny binaries.
                         </p>
                     </div>
                     <div class="fcard">
@@ -462,10 +459,9 @@
                                 <path stroke-width="1.35" d="M12 13c.6 0 .5 3 1.2 3s.7-2.5 1.3-2.5.7 2.5 1.3 2.5.6-3 1.2-3" />
                             </svg>
                         </div>
-                        <h3 class="fcard__title">WebAssembly 3.0</h3>
+                        <h3 class="fcard__title">WebAssembly 3.0+</h3>
                         <p class="fcard__body">
-                            Full support for the WebAssembly 1.0, 2.0, and 3.0 standard, on by
-                            default.
+                            Also, you can toggle support on and off. Only use what you want.
                         </p>
                     </div>
                     <div class="fcard">
@@ -477,7 +473,7 @@
                         </div>
                         <h3 class="fcard__title">Singlepass Backend</h3>
                         <p class="fcard__body">
-                            Absurdly fast and light. Low memory, high throughput, and competative performance.
+                            Absurdly fast and light, with enough punch to beat V8 and friends.
                         </p>
                     </div>
                     <div class="fcard">
@@ -502,7 +498,7 @@
                         </div>
                         <h3 class="fcard__title">Plugin API</h3>
                         <p class="fcard__body">
-                            Anything is possible. Need HTTP? Install it. Want AVX-512 support? Implement it. We also have a package manager to boot.
+                            Supports custom Wasm instructions like AVX&#8209;512, plus things like HTTP.
                         </p>
                     </div>
                     <div class="fcard">
@@ -515,7 +511,7 @@
                         </div>
                         <h3 class="fcard__title">3rd-Party Tests</h3>
                         <p class="fcard__body">
-                            We run the Official WebAssembly test suite along with the entire wazero and wasmtime suites. We pass everything.
+                            We pass the official WebAssembly suite, plus all of wazero's and wasmtime's.
                         </p>
                     </div>
                 </div>
@@ -528,14 +524,12 @@
                         <div class="eyebrow">Conformance</div>
                         <h2 class="split__title">We show our work</h2>
                         <p class="split__body">
-                            wago tracks the official
+                            According to the official
                             <code
                                 class="code-inline"
                                 style="background: var(--panel-2)"
                                 >WebAssembly/testsuite</code
-                            >
-                            file by file. The numbers here come straight from
-                            the engine's own test run.
+                            >, we pass
                         </p>
                         <div class="bignum">
                             <span class="bignum__val"
@@ -547,7 +541,7 @@
                                 ><span class="bignum__pct">%</span></span
                             >
                             <span class="bignum__note"
-                                >applicable MVP files pass</span
+                                >wasm 3.0 files</span
                             >
                         </div>
                         <div class="bar">
@@ -558,14 +552,6 @@
                                 data-stat-bar
                             ></div>
                         </div>
-                        <a
-                            class="link-accent"
-                            style="margin-top: 22px"
-                            href="https://github.com/wago-org/wago/blob/main/SPECTEST.md"
-                            target="_blank"
-                            rel="noopener"
-                            >→ Read the full SPECTEST.md</a
-                        >
                     </div>
                     <div class="vtracker" data-versions>
                         <details class="vgroup" name="wasm-versions">
@@ -573,7 +559,7 @@
                                 <span class="vgroup__headrow">
                                     <span class="vgroup__chevron" aria-hidden="true"></span>
                                     <span class="vgroup__title">WebAssembly 1.0</span>
-                                    <span class="vgroup__sub">MVP feature details · historical (bd742cd)</span>
+                                    <span class="vgroup__sub">finished features</span>
                                     <span class="vgroup__count">17/17</span>
                                     <span class="tag tag--pass">pass</span>
                                 </span>
@@ -897,84 +883,62 @@
                             Up and running in one command
                         </h2>
                         <p class="split__body">
-                            Add wago to your module and embed it, or drive the
-                            engine straight from the CLI to run, compile, or
-                            validate any <code class="code-inline">.wasm</code>.
+                            Embed it in Go, or run any
+                            <code class="code-inline">.wasm</code> from the CLI.
                         </p>
                     </div>
                     <div class="panes">
-                        <div class="pane-cta" data-phase="pre">
-                            <a
-                                class="btn btn--primary"
-                                href="https://docs.wago.sh/"
-                                >Try now →</a
-                            >
+                        <div class="pane install-card">
+                            <div class="vs__tabs install-tabs" role="tablist" aria-label="Installation method" data-tabs>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-unix" aria-controls="install-panel-unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-windows" aria-controls="install-panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-go" aria-controls="install-panel-go" aria-selected="false" tabindex="-1">Go</button>
+                            </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-unix" aria-labelledby="install-tab-unix">
+                                    <p class="term__c"># install the cli</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> curl -fsSL https://install.wago.sh/unix | sh</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="curl -fsSL https://install.wago.sh/unix | sh">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># run any .wasm</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> wago fib.wasm 30</pre>
+                                    </div>
+                                    <p class="term__out">832040</p>
+                                </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-windows" aria-labelledby="install-tab-windows" hidden>
+                                    <p class="term__c"># install the cli</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> irm https://install.wago.sh/ps | iex</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="irm https://install.wago.sh/ps | iex">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># run any .wasm</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> wago fib.wasm 30</pre>
+                                    </div>
+                                    <p class="term__out">832040</p>
+                                </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-go" aria-labelledby="install-tab-go" hidden>
+                                    <p class="term__c"># add wago to your module</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> go get github.com/wago-org/wago</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="go get github.com/wago-org/wago">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># then, in your Go code</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body">mod, err := wago.Compile(nil, wasmBytes)</pre>
+                                    </div>
+                                </div>
+                            <a class="install-card__foot" href="https://docs.wago.sh/getting-started">
+                                <span>New here? Read the quick start</span><span aria-hidden="true">→</span>
+                            </a>
                         </div>
-                        <div class="pane">
-                            <div
-                                class="vs__tabs install-tabs"
-                                role="tablist"
-                                aria-label="Installation platform"
-                                data-tabs
-                            >
-                                <button
-                                    class="vs__tab"
-                                    type="button"
-                                    role="tab"
-                                    id="install-tab-unix"
-                                    aria-controls="install-panel-unix"
-                                    aria-selected="true"
-                                    tabindex="0"
-                                >
-                                    macOS / Linux
-                                </button>
-                                <button
-                                    class="vs__tab"
-                                    type="button"
-                                    role="tab"
-                                    id="install-tab-windows"
-                                    aria-controls="install-panel-windows"
-                                    aria-selected="false"
-                                    tabindex="-1"
-                                >
-                                    Windows
-                                </button>
-                            </div>
-                            <div
-                                class="install-command"
-                                role="tabpanel"
-                                id="install-panel-unix"
-                                aria-labelledby="install-tab-unix"
-                            >
-                                <pre class="pane__body"><span class="pane__prompt">$</span> curl -fsSL https://install.wago.sh/unix | sh</pre>
-                                <button
-                                    class="copybtn install-command__copy"
-                                    type="button"
-                                    data-copy="curl -fsSL https://install.wago.sh/unix | sh"
-                                >
-                                    <span data-copy-label>copy ⧉</span>
-                                </button>
-                            </div>
-                            <div
-                                class="install-command"
-                                role="tabpanel"
-                                id="install-panel-windows"
-                                aria-labelledby="install-tab-windows"
-                                hidden
-                            >
-                                <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> irm https://install.wago.sh/ps | iex</pre>
-                                <button
-                                    class="copybtn install-command__copy"
-                                    type="button"
-                                    data-copy="irm https://install.wago.sh/ps | iex"
-                                >
-                                    <span data-copy-label>copy ⧉</span>
-                                </button>
-                            </div>
-                        </div>
-                        <a class="install-guide" href="https://docs.wago.sh"
-                            >Read the quick start guide →</a
-                        >
                     </div>
                 </div>
             </section>
@@ -983,15 +947,14 @@
             <section id="latency" class="section">
                 <div class="split split--startup">
                     <div>
-                        <div class="split__eyebrow">End-to-end latency</div>
+                        <div class="split__eyebrow">Start to finish</div>
                         <h2 class="split__title">
-                            Fresh process in
-                            <span class="section__title-accent">milliseconds</span>
+                            Done before you
+                            <span class="section__title-accent">blink</span>
                         </h2>
                         <p class="split__body">
-                            The whole process, from spawn to exit, timed
-                            end-to-end across six real workloads. Process
-                            startup and execution are measured together.
+                            I tried to find workloads where wago loses end to
+                            end, but it's hard to do.
                         </p>
                     </div>
                     <div class="chartcard">

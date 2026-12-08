@@ -255,7 +255,7 @@ function buildVersions(rows, legacyMVP) {
     .map((r) => ({ label: shortLabel(r.feature), status: STATUS_TAG[r.status] || "planned" }));
   const group = makeGroup("1.0", mvp.length ? mvp : legacyMVP.features);
   if (!mvp.length) {
-    group.sub = `MVP feature details · historical (${legacyMVP.sourceCommit.slice(0, 7)})`;
+    group.sub = "finished features";
     group.historicalSourceCommit = legacyMVP.sourceCommit;
   }
   out.push(group);

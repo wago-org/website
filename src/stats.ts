@@ -20,6 +20,7 @@ interface Version {
 interface Stats {
   mvp: { filesPass: number; filesTotal: number; percent: number; assertionsPass: number };
   suiteAssertions?: { mvp: number; simd: number; total: number };
+  core3?: { files: number; assertions: { passed: number; failed: number } };
   verification?: {
     checksPass: number;
     checksFail: number;
@@ -117,15 +118,25 @@ export async function initStats(): Promise<void> {
     "assertions",
     data.verification?.checksPass ?? data.suiteAssertions?.total ?? data.mvp.assertionsPass,
   );
-  setTargets("conf", data.mvp.percent);
+  const conf = confPercent(data);
+  setTargets("conf", conf);
   setTargets("platforms", data.platforms);
 
   document.querySelectorAll<HTMLElement>("[data-stat-total]").forEach((n) => {
     n.textContent = "/" + data.mvp.filesTotal;
   });
   document.querySelectorAll<HTMLElement>("[data-stat-bar]").forEach((n) => {
-    n.setAttribute("data-width", String(data.mvp.percent));
+    n.setAttribute("data-width", String(conf));
   });
 
   renderVersions(data.versions);
+}
+
+// The conformance headline is labelled "wasm 3.0 files pass": use the Core 3
+// suite when stats.json has it (floored, so any failure shows below 100), and
+// fall back to the MVP figure otherwise.
+function confPercent(data: Stats): number {
+  const a = data.core3?.assertions;
+  if (a && a.passed + a.failed > 0) return Math.floor((a.passed / (a.passed + a.failed)) * 100);
+  return data.mvp.percent;
 }

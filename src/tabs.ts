@@ -397,3 +397,41 @@ export function initScrollCue(): void {
 
   arm(); // the tab shown on load
 }
+
+// Size every category's scroll box to the General summary's natural height, so
+// General shows all of its rows with no scroll and the longer categories scroll
+// inside the same frame. Re-measured on resize, font load, and arch switch.
+export function initPanelHeight(): void {
+  const vs = document.querySelector<HTMLElement>(".vs");
+  if (!vs) return;
+
+  const measure = (): void => {
+    vs.querySelectorAll<HTMLElement>(".vs__archpanel:not([hidden]) .vs__main").forEach((main) => {
+      const general = main.querySelector<HTMLElement>(':scope > .vs__panel[id$="-panel-general"]');
+      if (!general) return;
+      const active = main.querySelector<HTMLElement>(":scope > .vs__panel:not([hidden])");
+      // Briefly show General (synchronously, so nothing paints) to read its height.
+      if (active && active !== general) active.hidden = true;
+      general.hidden = false;
+      general.style.height = "auto";
+      const h = general.offsetHeight;
+      general.style.height = "";
+      if (active && active !== general) {
+        general.hidden = true;
+        active.hidden = false;
+      }
+      if (h > 0) main.style.setProperty("--vs-panel-h", `${h}px`);
+    });
+  };
+
+  measure();
+  void document.fonts?.ready.then(measure);
+  let raf = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(measure);
+  });
+  vs.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest('[role="tab"]')) window.setTimeout(measure, 0);
+  });
+}

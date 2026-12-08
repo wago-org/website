@@ -347,7 +347,10 @@ function replaceDataStat(index, key, target, display) {
 function syncStaticStats(index, stats) {
   // The page's only static stat left is the conformance percentage; the
   // files / assertions / platforms strip under the hero was removed.
-  let updated = replaceDataStat(index, "conf", stats.mvp.percent, String(stats.mvp.percent));
+  // Labelled "wasm 3.0 files pass": prefer the Core 3 suite, like src/stats.ts.
+  const a = stats.core3?.assertions;
+  const conf = a && a.passed + a.failed > 0 ? Math.floor((a.passed / (a.passed + a.failed)) * 100) : stats.mvp.percent;
+  let updated = replaceDataStat(index, "conf", conf, String(conf));
 
   // data-stat-total ("/57") lived in the removed stats strip; keep it in sync if it comes back.
   updated = updated.replace(

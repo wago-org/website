@@ -286,3 +286,103 @@ body {
     flex-wrap: wrap;
     row-gap: 10px;
 }
+
+/* Install card: one terminal-style card with the CLI or Go steps per tab,
+   comments between steps, and the quick start link as its footer. */
+.install-card .term {
+    padding: 10px 0 6px;
+}
+.install-card .term__c,
+.install-card .term__out {
+    margin: 0;
+    padding: 0 17px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+}
+.install-card .term__c {
+    color: var(--faint);
+    margin-top: 8px;
+}
+.install-card .term__out {
+    color: var(--green);
+    padding-bottom: 8px;
+}
+.install-card .term__row {
+    position: relative;
+}
+.install-card .term__row .pane__body {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: pre;
+}
+.install-card .install-command__copy {
+    top: 1px;
+}
+.install-card .term__row:not(:has(.copybtn)) .pane__body {
+    padding-right: 17px;
+}
+.install-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 17px;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.install-card__foot:hover {
+    background: var(--panel-2);
+    color: var(--lilac);
+}
+/* A long command scrolls under the copy button, so give the button the pane's
+   own background instead of letting the text show through it. */
+.install-card .install-command__copy {
+    background: var(--bg-deep);
+}
+@media (max-width: 560px) {
+    .install-card .term__row .pane__body,
+    .install-card .term__c,
+    .install-card .term__out {
+        font-size: 12px;
+    }
+}
+/* Command and copy button side by side: the command scrolls on its own and
+   never runs under the button. */
+.install-card .term__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 17px;
+}
+.install-card .term__row .pane__body {
+    flex: 1;
+    min-width: 0;
+    padding-right: 0;
+    scrollbar-width: none;
+}
+.install-card .term__row .pane__body::-webkit-scrollbar {
+    display: none;
+}
+.install-card .install-command__copy {
+    position: static;
+    flex: none;
+}
+
+/* ---- Runtime Statistics: every tab's scroll box is exactly as tall as the
+   General summary, so General shows all its rows with no scroll and the longer
+   tabs scroll within the same frame. --vs-panel-h is measured in src/tabs.ts. */
+.vs__main > .vs__panel:not([hidden]) {
+    height: var(--vs-panel-h, 56vh);
+}
+/* No visible scrollbar; the panels still scroll by wheel, touch, and keyboard. */
+.vs__main > .vs__panel {
+    scrollbar-width: none;
+}
+.vs__main > .vs__panel::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}

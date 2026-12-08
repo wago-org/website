@@ -196,7 +196,10 @@ body {
     background: var(--twinkle);
     box-shadow: 0 0 6px var(--twinkle-glow);
     opacity: 0;
-    animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
+    animation: twinkle 3s ease-in-out infinite; /* duration and delay are set per dot in src/dots.ts */
+}
+.hero__grid.is-paused .hero__twinkle {
+    animation-play-state: paused;
 }
 @keyframes twinkle {
     0%, 100% { opacity: 0; }

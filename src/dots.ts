@@ -1,54 +1,57 @@
-// Hero dot grid: the dots under the cursor light up, like an LED panel
-// following the pointer. The bright layer is .hero__lights (styled in
-// brand.css); this only moves its mask by setting --mx / --my on it, easing
-// toward the pointer so the light trails slightly instead of snapping.
+// Hero parallax: the dot grid sits "behind" the page and the tile sits "in
+// front", so moving the mouse shifts them in opposite directions (and tilts
+// the tile a little), and scrolling lets the grid lag behind the content.
+// This only sets CSS variables on .hero; brand.css turns them into transforms:
+//   --px, --py  pointer position across the hero, eased, -1..1
+//   --sy        scroll offset in px while the hero is on screen
 
 export function initDots(): void {
     const hero = document.querySelector<HTMLElement>(".hero");
-    const grid = hero?.querySelector<HTMLElement>(".hero__lights");
-    if (!hero || !grid) return;
-    // Mouse and pen only: on touch there is no hover, and a tap would just flash.
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!hero) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let tx = 0, ty = 0;   // target, in grid coordinates
-    let x = 0, y = 0;     // current, eased
+    let tx = 0, ty = 0;   // target pointer, -1..1
+    let x = 0, y = 0;     // eased pointer
     let frame = 0;
 
-    const paint = (): void => {
-        grid.style.setProperty("--mx", `${x.toFixed(1)}px`);
-        grid.style.setProperty("--my", `${y.toFixed(1)}px`);
-    };
-
     const step = (): void => {
-        x += (tx - x) * 0.18;
-        y += (ty - y) * 0.18;
-        paint();
-        frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        hero.style.setProperty("--px", x.toFixed(4));
+        hero.style.setProperty("--py", y.toFixed(4));
+        frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    const kick = (): void => {
+        if (!frame) frame = requestAnimationFrame(step);
     };
 
-    hero.addEventListener("pointermove", (e: PointerEvent) => {
-        if (e.pointerType === "touch") return;
-        const r = grid.getBoundingClientRect();
-        tx = e.clientX - r.left;
-        ty = e.clientY - r.top;
-        if (!grid.classList.contains("is-lit")) {
-            // entering: start the light where the pointer is rather than sliding in from 0,0
-            x = tx;
-            y = ty;
-            paint();
-            grid.classList.add("is-lit");
-        }
-        if (still) {
-            x = tx;
-            y = ty;
-            paint();
-        } else if (!frame) {
-            frame = requestAnimationFrame(step);
-        }
-    });
+    // Pointer: mouse and pen only (touch has no hover to follow).
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        hero.addEventListener("pointermove", (e: PointerEvent) => {
+            if (e.pointerType === "touch") return;
+            const r = hero.getBoundingClientRect();
+            tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+            ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+            kick();
+        });
+        hero.addEventListener("pointerleave", () => {
+            tx = 0;
+            ty = 0;
+            kick();
+        });
+    }
 
-    hero.addEventListener("pointerleave", () => {
-        grid.classList.remove("is-lit");
-    });
+    // Scroll: works on every device; capped to the hero's own height.
+    let ticking = false;
+    const onScroll = (): void => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            ticking = false;
+            const sy = Math.min(window.scrollY, hero.offsetHeight + hero.offsetTop);
+            hero.style.setProperty("--sy", `${sy.toFixed(1)}px`);
+        });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 }

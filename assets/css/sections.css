@@ -120,6 +120,7 @@
 }
 .split--conformance {
     grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
 }
 /* Let columns shrink below their content's intrinsic width so the code panes
    scroll internally instead of pushing the page wider than the viewport. */

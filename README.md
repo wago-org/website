@@ -36,7 +36,9 @@ src/                    # TypeScript source
   reveal.ts             #   scroll-triggered count-up numbers + progress bars
   copy.ts               #   copy-to-clipboard buttons
 assets/
-  wago-logo.png         # logo - favicon, apple-touch-icon, OG image
+  wago-logo.png         # logo, 2000px purple dot tile
+  og-card.png           # social share card, rendered from brand/og-card.svg
+  brand/                # dot-tile favicons, icons and the OG card source
   css/
     tokens.css          # design tokens: the "sparkle" palette, type, keyframes
     components.css       # reusable pieces: nav, buttons, cards, pills, diagram

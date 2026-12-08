@@ -632,7 +632,7 @@ function makeJsonLd(project) {
         "@id": "https://wago.sh/#org",
         name: "wago",
         url: "https://wago.sh/",
-        logo: "https://wago.sh/assets/wago-logo.png",
+        logo: "https://wago.sh/assets/brand/icon-512.png",
         sameAs: [project.repository],
       },
       {

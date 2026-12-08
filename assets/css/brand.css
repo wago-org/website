@@ -1,0 +1,254 @@
+/* Dot-tile redesign. Loaded last, so it re-tunes the tokens and the
+   type/buttons in components.css and sections.css without touching them.
+   Direction: near-black (or near-white) neutral surfaces, light-weight type,
+   the purple notched dot tile, and a dot-matrix wordmark like the README banner. */
+
+:root {
+    --bg: #0b0a10;
+    --bg-deep: #08070c;
+    --panel: #121119;
+    --panel-2: #1a1824;
+    --line: #211f2c;
+    --line-2: #2e2b3d;
+
+    --text: #eeecf6;
+    --text-dim: #a8a4b8;
+    --text-soft: #a19cb4;
+    --muted: #78738b;
+    --faint: #625d74;
+
+    --lilac: #b6a9ff;
+    --green: #7fdcb0;
+    --pink: #ff9ec4;
+    --violet: #6d5cff;
+    --ink: #0b0a10;
+    --accent-hover: #ffffff;
+    --accent-hover-ink: #0b0a10;
+    --code-text: #e4e1f2;
+    --button-strong: #eeecf6;
+    --button-strong-hover: #ffffff;
+    --button-strong-text: #0b0a10;
+    --cta-text: #0b0a10;
+    --editor-shadow: rgba(0, 0, 0, 0.6);
+
+    /* the logo's gradient */
+    --mark-a: #c9bfff;
+    --mark-b: #7a66ff;
+    --glow: rgba(101, 79, 240, 0.2);
+    --dot: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme="light"] {
+    --bg: #fbfbfd;
+    --bg-deep: #f3f2f8;
+    --panel: #ffffff;
+    --panel-2: #f2f1f7;
+    --line: #e7e5ef;
+    --line-2: #d7d4e3;
+
+    --text: #15131d;
+    --text-dim: #4e4a5e;
+    --text-soft: #5d5970;
+    --muted: #6c6880;
+    --faint: #6a6580;
+
+    --lilac: #5a46e0;
+    --green: #137a52;
+    --pink: #b52b64;
+    --violet: #4a36d0;
+    --ink: #ffffff;
+    --accent-hover: #15131d;
+    --accent-hover-ink: #ffffff;
+    --code-text: #2a2638;
+    --button-strong: #15131d;
+    --button-strong-hover: #2a2638;
+    --button-strong-text: #ffffff;
+    --cta-text: #ffffff;
+    --editor-shadow: rgba(30, 24, 60, 0.12);
+
+    --mark-a: #7a66ff;
+    --mark-b: #4a37d6;
+    --glow: rgba(101, 79, 240, 0.12);
+    --dot: rgba(40, 30, 90, 0.08);
+}
+
+/* One soft violet glow at the top of the page replaces the sparkle field. */
+body {
+    background:
+        radial-gradient(1100px 520px at 50% -140px, var(--glow), transparent 70%),
+        var(--bg);
+    background-repeat: no-repeat;
+}
+.sparkles {
+    display: none;
+}
+
+/* ---- Brand: dot tile + dot-matrix wordmark ---- */
+.brand {
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+.brand__mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+}
+.brand__word {
+    display: block;
+    height: 25px;
+    width: auto;
+    margin-top: 9px; /* the g's descender hangs below the line */
+}
+.footer__brand .brand__mark {
+    width: 32px;
+    height: 32px;
+    margin-right: 4px;
+}
+.footer__word {
+    display: block;
+    height: 20px;
+    width: auto;
+    color: var(--text);
+    margin: 4px 0 4px;
+}
+
+/* ---- Nav ---- */
+.nav__links {
+    font-weight: 400;
+}
+.nav__link:hover {
+    background: transparent;
+    color: var(--text);
+}
+.nav__link--active {
+    color: var(--text);
+}
+.nav__cta {
+    border-radius: 999px;
+    padding: 8px 18px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line-2);
+    font-weight: 500;
+}
+.nav__cta:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+.theme-toggle {
+    border-radius: 999px;
+    background: transparent;
+    border-color: var(--line-2);
+}
+.theme-toggle:hover {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text-dim);
+}
+
+/* ---- Hero ---- */
+.hero {
+    position: relative;
+    padding-top: 72px;
+    overflow-x: clip; /* the dot grid is wider than the column; fade it, never scroll it */
+}
+.hero__grid {
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    width: min(1200px, 140%);
+    height: 560px;
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--dot) 3.4px, transparent 3.8px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
+}
+.hero > :not(.hero__grid) {
+    position: relative;
+    z-index: 1;
+}
+.hero__mark {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 28px;
+    filter: drop-shadow(0 18px 40px rgba(101, 79, 240, 0.35));
+}
+/* the lit dots ripple on, left to right, like the README banner */
+.hero__mark .lit {
+    animation: lit 2.6s ease-in-out infinite;
+}
+@keyframes lit {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+.hero__title {
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+}
+.hero__title-accent,
+.section__title-accent {
+    background: linear-gradient(90deg, var(--mark-a), var(--mark-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero__sub {
+    font-weight: 300;
+}
+.hero__sub strong {
+    font-weight: 500;
+}
+
+/* ---- Section titles: lighter, tighter ---- */
+.section__title,
+.split__title,
+.cta__title,
+.community__title {
+    font-weight: 400;
+    letter-spacing: -0.035em;
+}
+.fcard__title,
+.vgroup__title {
+    font-weight: 500;
+}
+
+/* ---- Buttons: pills ---- */
+.btn {
+    border-radius: 999px;
+}
+.btn--primary {
+    background: var(--text);
+    color: var(--bg);
+}
+.btn--primary:hover {
+    background: var(--accent-hover);
+    color: var(--accent-hover-ink);
+}
+.btn--ghost {
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid var(--line-2);
+}
+.btn--ghost:hover {
+    border-color: var(--text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__mark .lit {
+        animation: none;
+    }
+}
+
+/* ---- Footer: let the links wrap on phones instead of pushing the page sideways ---- */
+.footer__links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+}

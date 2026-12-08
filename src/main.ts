@@ -4,14 +4,12 @@ import { initReveal, normalizeRelativeBars } from "./reveal.js";
 import { initTabs, initArchToggle, initScrollCue, initStartupArchitecture } from "./tabs.js";
 import { initCopyButtons } from "./copy.js";
 import { initInstallSplit } from "./install-split.js";
-import { initSparkles } from "./sparkles.js";
 import { initScrollSpy } from "./scrollspy.js";
 import { initEditor } from "./editor.js";
 import { initTheme } from "./theme.js";
 
 async function init(): Promise<void> {
     initTheme();
-    initSparkles();
     initEditor();
     // Refresh numbers/statuses from data/stats.json first, then animate them.
     await initStats();

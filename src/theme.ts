@@ -18,7 +18,7 @@ function renderTheme(theme: Theme, toggle: HTMLButtonElement): void {
     toggle.setAttribute("aria-pressed", String(theme === "light"));
     document
         .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-        ?.setAttribute("content", theme === "light" ? "#f7f4ff" : "#1a1547");
+        ?.setAttribute("content", theme === "light" ? "#fbfbfd" : "#0b0a10");
 }
 
 export function initTheme(): void {

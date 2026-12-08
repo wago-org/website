@@ -36,6 +36,8 @@
     --mark-b: #7a66ff;
     --glow: rgba(101, 79, 240, 0.2);
     --dot: rgba(255, 255, 255, 0.07);
+    --dot-lit: #b6a9ff;
+    --dot-glow: rgba(122, 102, 255, 0.9);
 }
 
 :root[data-theme="light"] {
@@ -70,6 +72,8 @@
     --mark-b: #4a37d6;
     --glow: rgba(101, 79, 240, 0.12);
     --dot: rgba(40, 30, 90, 0.08);
+    --dot-lit: #654ff0;
+    --dot-glow: rgba(101, 79, 240, 0.45);
 }
 
 /* One soft violet glow at the top of the page replaces the sparkle field. */
@@ -169,7 +173,31 @@ body {
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
     mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
 }
-.hero > :not(.hero__grid) {
+/* Pointer light: the same dot lattice, bright, but only visible inside a soft
+   circle that src/dots.ts moves with the cursor. It has its own layer (not the
+   grid's edge fade), so dots light up anywhere in the hero, even past the
+   faint grid. Same 20px pitch and origin as .hero__grid, so they line up. */
+.hero__lights {
+    position: absolute;
+    left: 50%;
+    top: 0; /* 2 dot pitches below the grid's top, so the lattices still line up */
+    width: min(1200px, 140%);
+    height: 520px;
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--dot-lit) 3.6px, transparent 4px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 100%);
+    mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 0 5px var(--dot-glow));
+}
+.hero__lights.is-lit {
+    opacity: 1;
+}
+.hero > :not(.hero__grid):not(.hero__lights) {
     position: relative;
     z-index: 1;
 }
@@ -244,6 +272,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .hero__mark .lit {
         animation: none;
+    }
+    .hero__lights {
+        transition: none;
     }
 }
 

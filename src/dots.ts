@@ -5,7 +5,7 @@
 // blink it jumps to another random dot, so the pattern never repeats.
 
 const PITCH = 20;
-const COUNT = 26;
+const COUNT = 48;
 
 export function initDots(): void {
     const grid = document.querySelector<HTMLElement>(".hero__grid");
@@ -19,14 +19,14 @@ export function initDots(): void {
         let c = 0, r = 0;
         for (let tries = 0; tries < 20; tries++) {
             c = Math.floor(Math.random() * cols);
-            r = Math.floor(Math.random() * rows);
+            r = 4 + Math.floor(Math.random() * (rows - 4)); // keep clear of the nav above the hero
             const dx = (c + 0.5) / cols - 0.5;
             const dy = (r + 0.5) / rows - 0.4;
-            if ((dx / 0.36) ** 2 + (dy / 0.36) ** 2 < 1) break;
+            if ((dx / 0.42) ** 2 + (dy / 0.42) ** 2 < 1) break;
         }
         el.style.left = `${c * PITCH + PITCH / 2}px`;
         el.style.top = `${r * PITCH + PITCH / 2}px`;
-        el.style.setProperty("--tw-dur", `${(2.4 + Math.random() * 2.8).toFixed(2)}s`);
+        el.style.setProperty("--tw-dur", `${(1.8 + Math.random() * 2.4).toFixed(2)}s`);
     };
 
     for (let i = 0; i < COUNT; i++) {

@@ -36,8 +36,9 @@
     --mark-b: #7a66ff;
     --glow: rgba(101, 79, 240, 0.2);
     --dot: rgba(255, 255, 255, 0.07);
-    --twinkle: #c9bfff;
-    --twinkle-glow: rgba(122, 102, 255, 0.85);
+    --twinkle: #ffffff;
+    --twinkle-glow: rgba(140, 122, 255, 0.95);
+    --twinkle-halo: rgba(101, 79, 240, 0.35);
 }
 
 :root[data-theme="light"] {
@@ -72,8 +73,9 @@
     --mark-b: #4a37d6;
     --glow: rgba(101, 79, 240, 0.12);
     --dot: rgba(40, 30, 90, 0.08);
-    --twinkle: #7a66ff;
-    --twinkle-glow: rgba(101, 79, 240, 0.4);
+    --twinkle: #654ff0;
+    --twinkle-glow: rgba(101, 79, 240, 0.55);
+    --twinkle-halo: rgba(101, 79, 240, 0.18);
 }
 
 /* One soft violet glow at the top of the page replaces the sparkle field. */
@@ -170,8 +172,8 @@ body {
     pointer-events: none;
     background-image: radial-gradient(circle, var(--dot) 3.4px, transparent 3.8px);
     background-size: 20px 20px;
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 40%, #000 40%, transparent 85%);
 }
 .hero > :not(.hero__grid) {
     position: relative;
@@ -188,19 +190,19 @@ body {
    exactly on the grid's dots and inheriting its edge fade. */
 .hero__twinkle {
     position: absolute;
-    width: 7px;
-    height: 7px;
-    margin: -3.5px 0 0 -3.5px;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
     border-radius: 50%;
     background: var(--twinkle);
-    box-shadow: 0 0 8px 1px var(--twinkle-glow);
+    box-shadow: 0 0 10px 3px var(--twinkle-glow), 0 0 22px 6px var(--twinkle-halo);
     opacity: 0;
     animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
 }
 @keyframes twinkle {
     0%, 100% { opacity: 0; transform: scale(0.6); }
-    45% { opacity: 1; transform: scale(1); }
-    70% { opacity: 0.15; transform: scale(0.8); }
+    35%, 55% { opacity: 1; transform: scale(1.1); }
+    80% { opacity: 0.1; transform: scale(0.8); }
 }
 /* the lit dots ripple on, left to right, like the README banner */
 .hero__mark .lit {

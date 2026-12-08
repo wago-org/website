@@ -345,22 +345,11 @@ function replaceDataStat(index, key, target, display) {
 }
 
 function syncStaticStats(index, stats) {
-  const formattedChecks = new Intl.NumberFormat("en-US").format(
-    stats.verification?.checksPass ?? stats.suiteAssertions.total,
-  );
-  let updated = replaceDataStat(index, "files", stats.mvp.filesPass, String(stats.mvp.filesPass));
-  updated = replaceDataStat(
-    updated,
-    "assertions",
-    stats.verification?.checksPass ?? stats.suiteAssertions.total,
-    formattedChecks,
-  );
-  updated = replaceDataStat(updated, "conf", stats.mvp.percent, String(stats.mvp.percent));
-  updated = replaceDataStat(updated, "platforms", stats.platforms, String(stats.platforms));
+  // The page's only static stat left is the conformance percentage; the
+  // files / assertions / platforms strip under the hero was removed.
+  let updated = replaceDataStat(index, "conf", stats.mvp.percent, String(stats.mvp.percent));
 
-  if (!/\bdata-stat-total\b/.test(updated)) {
-    throw new Error("index.html: missing data-stat-total");
-  }
+  // data-stat-total ("/57") lived in the removed stats strip; keep it in sync if it comes back.
   updated = updated.replace(
     /(<span\b[^>]*\bdata-stat-total\b[^>]*>)[\s\S]*?(<\/span>)/g,
     `$1/${stats.mvp.filesTotal}$2`,

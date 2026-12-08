@@ -5,13 +5,11 @@ import { initTabs, initArchToggle, initScrollCue, initStartupArchitecture } from
 import { initCopyButtons } from "./copy.js";
 import { initInstallSplit } from "./install-split.js";
 import { initScrollSpy } from "./scrollspy.js";
-import { initEditor } from "./editor.js";
 import { initTheme } from "./theme.js";
 import { initDots } from "./dots.js";
 
 async function init(): Promise<void> {
     initTheme();
-    initEditor();
     initDots();
     // Refresh numbers/statuses from data/stats.json first, then animate them.
     await initStats();

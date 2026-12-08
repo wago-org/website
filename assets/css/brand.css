@@ -157,6 +157,7 @@ body {
 .hero {
     position: relative;
     padding-top: 72px;
+    padding-bottom: 120px; /* room before the features now that the editor and stats are gone */
     overflow-x: clip; /* the dot grid is wider than the column; fade it, never scroll it */
 }
 .hero__grid {
@@ -266,6 +267,12 @@ body {
     border-color: var(--text-dim);
 }
 
+@media (max-width: 560px) {
+    .hero {
+        padding-bottom: 72px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero__mark .lit,
     .hero__twinkle {
@@ -278,65 +285,4 @@ body {
 .footer__links {
     flex-wrap: wrap;
     row-gap: 10px;
-}
-
-/* ---- Stats: one hairline strip instead of four coloured cards ----
-   Numbers in the light display weight, all one colour; labels small and
-   mono, like the editor above. Same markup, so stats.ts still fills them. */
-.stats {
-    gap: 0;
-    margin: 8px 0 72px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-.stat {
-    background: transparent;
-    border-radius: 0;
-    padding: 30px 16px 28px;
-}
-.stat + .stat {
-    border-left: 1px solid var(--line);
-}
-.stat__num,
-.stat__num--lilac,
-.stat__num--green,
-.stat__num--pink {
-    font-weight: 300;
-    font-size: clamp(30px, 4vw, 44px);
-    letter-spacing: -0.035em;
-    color: var(--text);
-}
-.stat__num-sub {
-    color: var(--faint);
-}
-.stat__label {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 12px;
-}
-/* two by two on narrower screens: redraw the dividers for that grid */
-@media (max-width: 860px) {
-    .stat:nth-child(3) {
-        border-left: 0;
-    }
-    .stat:nth-child(n + 3) {
-        border-top: 1px solid var(--line);
-    }
-}
-@media (max-width: 560px) {
-    .stat {
-        padding: 22px 10px 20px;
-    }
-    .stat__num,
-    .stat__num--lilac,
-    .stat__num--green,
-    .stat__num--pink {
-        font-size: clamp(24px, 7vw, 32px);
-    }
-    .stat__label {
-        font-size: 10.5px;
-    }
 }

@@ -5,8 +5,8 @@
     "type": "module",
     "description": "WebAssembly, made for Go.",
     "scripts": {
-        "build": "npm run sync:check && npm run test:metadata && npm run verify:corpora && tsc && rm -rf dist && mkdir -p dist && cp -r index.html assets corpora data discord v1 facts.md compatibility.md security.md benchmarks.md CNAME robots.txt sitemap.xml site.webmanifest llms.txt llms-full.txt dist/",
-        "dev": "tsc --watch --preserveWatchOutput",
+        "build": "WAGO_REF=\"${WAGO_REF:-$(node -p \"require('./data/facts.json').source.commit\")}\" npm run sync:check && npm run test:metadata && npm run verify:corpora && rm -rf dist && mkdir -p dist && cp -r assets corpora data discord v1 facts.md compatibility.md security.md benchmarks.md CNAME robots.txt site.webmanifest dist/ && tsc --outDir dist/assets/js && node scripts/sync-ai-metadata.mjs --dist",
+        "dev": "tsc --watch --preserveWatchOutput --outDir dist/assets/js",
         "typecheck": "tsc --noEmit",
         "test:stats": "node --test scripts/stats-parsers.test.mjs",
         "verify:corpora": "node scripts/verify-corpora.mjs",
@@ -18,7 +18,8 @@
         "sync:ai:check": "node scripts/sync-ai-metadata.mjs --check",
         "sync:schema": "node scripts/sync-schema.mjs",
         "sync:schema:check": "node scripts/sync-schema.mjs --check",
-        "serve": "serve -p 8000",
+        "start": "npm run build && npm run serve",
+        "serve": "serve dist -l tcp://127.0.0.1:8000",
         "test:metadata": "node --test scripts/ai-metadata.test.mjs"
     },
     "devDependencies": {

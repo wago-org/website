@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Generate the crawler/LLM-facing view of wago.sh from the same committed
-// sources as the visual page. The benchmark publishers rewrite index.html and
-// then run `npm run sync`, so these artifacts follow every benchmark refresh.
+// sources as the visual page. Builds replace the checked-in performance section
+// with wasm.fyi results before generating the deployed metadata.
 
 import { access, readFile, writeFile } from "node:fs/promises";
 import { constants } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadBenchmarks, renderBenchmarks } from "./wasmfyi-benchmarks.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = join(ROOT, "index.html");
@@ -17,6 +18,7 @@ const LLMS = join(ROOT, "llms.txt");
 const LLMS_FULL = join(ROOT, "llms-full.txt");
 const SITEMAP = join(ROOT, "sitemap.xml");
 const CHECK = process.argv.includes("--check");
+const DIST = process.argv.includes("--dist");
 const AI_START = "        <!-- AI-METADATA:START -->";
 const AI_END = "        <!-- AI-METADATA:END -->";
 
@@ -184,7 +186,7 @@ function parseComparisonRows(panel, backend = "wago") {
         "performance workload",
       ),
       wago: engines.railshot ?? values[0],
-      ...(engines.wazero || values[1] ? { wazero: engines.wazero ?? values[1] } : {}),
+      ...(engines.wazero || (!Object.keys(engines).length && values[1]) ? { wazero: engines.wazero ?? values[1] } : {}),
       ...(Object.keys(engines).length ? { engines } : {}),
       comparison: deltaMatch ? text(deltaMatch[1]) : "",
       result:
@@ -345,22 +347,14 @@ function replaceDataStat(index, key, target, display) {
 }
 
 function syncStaticStats(index, stats) {
-  const formattedChecks = new Intl.NumberFormat("en-US").format(
-    stats.verification?.checksPass ?? stats.suiteAssertions.total,
-  );
-  let updated = replaceDataStat(index, "files", stats.mvp.filesPass, String(stats.mvp.filesPass));
-  updated = replaceDataStat(
-    updated,
-    "assertions",
-    stats.verification?.checksPass ?? stats.suiteAssertions.total,
-    formattedChecks,
-  );
-  updated = replaceDataStat(updated, "conf", stats.mvp.percent, String(stats.mvp.percent));
-  updated = replaceDataStat(updated, "platforms", stats.platforms, String(stats.platforms));
+  // The page's only static stat left is the conformance percentage; the
+  // files / assertions / platforms strip under the hero was removed.
+  // Prefer the Core 3 suite for the conformance value and progress bar.
+  const a = stats.core3?.assertions;
+  const conf = a && a.passed + a.failed > 0 ? Math.floor((a.passed / (a.passed + a.failed)) * 100) : stats.mvp.percent;
+  let updated = replaceDataStat(index, "conf", conf, String(conf));
 
-  if (!/\bdata-stat-total\b/.test(updated)) {
-    throw new Error("index.html: missing data-stat-total");
-  }
+  // data-stat-total ("/57") lived in the removed stats strip; keep it in sync if it comes back.
   updated = updated.replace(
     /(<span\b[^>]*\bdata-stat-total\b[^>]*>)[\s\S]*?(<\/span>)/g,
     `$1/${stats.mvp.filesTotal}$2`,
@@ -370,7 +364,7 @@ function syncStaticStats(index, stats) {
   }
   updated = updated.replace(
     /(<div\b(?=[^>]*\bdata-stat-bar\b)[^>]*\bdata-width=")[^"]*("[^>]*>)/g,
-    `$1${stats.mvp.percent}$2`,
+    (_, open, close) => `${open}${conf}${close}`,
   );
 
   const versionsAt = updated.indexOf("data-versions");
@@ -575,7 +569,7 @@ The historical MVP and Core 3 baselines use different corpus and accounting boun
 ${benchmarks.caveat}
 Published benchmark snapshots are not measurements of every newer commit. Preserve measurement kind (compilation, execution, whole-process startup), units, and source revision.
 
-Methodology and corpus: ${benchmarks.methodology}
+Methodology and corpus: ${benchmarks.methodology}${benchmarks.wagoVsWazero.source ? `\nRuntime performance data: ${benchmarks.wagoVsWazero.source}` : ""}
 
 ### Whole-process end-to-end latency
 
@@ -632,7 +626,7 @@ function makeJsonLd(project) {
         "@id": "https://wago.sh/#org",
         name: "wago",
         url: "https://wago.sh/",
-        logo: "https://wago.sh/assets/wago-logo.png",
+        logo: "https://wago.sh/assets/brand/icon-512.png",
         sameAs: [project.repository],
       },
       {
@@ -740,21 +734,30 @@ async function syncFile(path, content, stale) {
   await writeFile(path, content);
 }
 
-const index = normalizeHomepageClaims(await readFile(INDEX, "utf8"));
+let index = normalizeHomepageClaims(await readFile(INDEX, "utf8"));
 const stats = JSON.parse(await readFile(STATS, "utf8"));
 const canonicalFacts = JSON.parse(await readFile(FACTS, "utf8"));
+const benchmarks = DIST ? await loadBenchmarks() : null;
+if (benchmarks) index = renderBenchmarks(index, benchmarks, escapeHtml);
 const startup = parseStartup(index);
 const performance = parsePerformance(index);
+if (benchmarks) {
+  performance.source = "https://wasm.fyi/benchmarks/";
+  for (const { platform, revision, configurations } of benchmarks) {
+    Object.assign(performance.architectures[platform.arch], { platform, revision, configurations });
+  }
+}
 const project = makeProject(stats, canonicalFacts, startup, performance);
 const nextIndex = replaceGeneratedBlock(syncStaticStats(index, stats), makeJsonLd(project));
 const sitemap = await readFile(SITEMAP, "utf8");
 const stale = [];
 
-await syncFile(PROJECT, `${JSON.stringify(project, null, 2)}\n`, stale);
-await syncFile(LLMS, makeLlms(project), stale);
-await syncFile(LLMS_FULL, makeLlmsFull(project), stale);
-await syncFile(INDEX, nextIndex, stale);
-await syncFile(SITEMAP, updateSitemap(sitemap, stats.generated), stale);
+const output = (path) => DIST ? join(ROOT, "dist", path.slice(ROOT.length + 1)) : path;
+await syncFile(output(PROJECT), `${JSON.stringify(project, null, 2)}\n`, stale);
+await syncFile(output(LLMS), makeLlms(project), stale);
+await syncFile(output(LLMS_FULL), makeLlmsFull(project), stale);
+await syncFile(output(INDEX), nextIndex, stale);
+await syncFile(output(SITEMAP), updateSitemap(sitemap, stats.generated), stale);
 
 if (CHECK && stale.length > 0) {
   console.error(`AI metadata is stale: ${stale.join(", ")}`);

@@ -6,8 +6,9 @@ made for Go. Served at
 
 A small static site: plain HTML + CSS, with the interactive bits written in
 **TypeScript** and compiled to ES modules by `tsc` (no bundler, no framework).
-The numbers and feature statuses on the page are **synced from wago's own
-status files** so the site never drifts from what the engine actually does.
+Conformance and feature statuses come from Wago's published reports. The
+runtime performance charts are generated from [wasm.fyi](https://wasm.fyi/)
+each time the site builds.
 
 ## Layout
 
@@ -29,19 +30,20 @@ scripts/
   sync-facts.mjs        # verifies source evidence and generates canonical pages
   sync-schema.mjs       # byte-identically mirrors both v1 schemas from wago
   sync-ai-metadata.mjs  # derives JSON-LD, llms files, and project.json
+  wasmfyi-benchmarks.mjs # fetches and renders the runtime performance charts
 src/                    # TypeScript source
   head.ts               #   parser-blocking phase gate + analytics bootstrap
   main.ts               #   entry point - wires everything up on load
-  stats.ts              #   fetches data/stats.json and hydrates the page
   reveal.ts             #   scroll-triggered count-up numbers + progress bars
   copy.ts               #   copy-to-clipboard buttons
 assets/
-  wago-logo.png         # logo - favicon, apple-touch-icon, OG image
+  wago-logo.png         # logo, 2000px purple dot tile
+  og-card.png           # social share card, rendered from brand/og-card.svg
+  brand/                # dot-tile favicons, icons and the OG card source
   css/
     tokens.css          # design tokens: the "sparkle" palette, type, keyframes
     components.css       # reusable pieces: nav, buttons, cards, pills, diagram
     sections.css         # page shell + per-section layout (hero, stats, …)
-  js/                   # compiled output (git-ignored; emitted by `tsc`)
 tsconfig.json
 package.json
 CNAME                    # custom domain for GitHub Pages
@@ -50,21 +52,19 @@ CNAME                    # custom domain for GitHub Pages
   sync.yml              # pull fresh stats from wago, commit, redeploy
 ```
 
-`src/*.ts` compiles to `assets/js/*.js`, which `index.html` loads as
-`<script type="module" src="/assets/js/main.js">`. Both `assets/js/` and `dist/`
-are build output and are git-ignored. `data/` is copied into `dist/` at build.
+`src/*.ts` compiles to `dist/assets/js/*.js`. The build serves the generated
+homepage and data from the git-ignored `dist/` directory.
 
 ## Develop
 
 ```bash
-npm install          # one-time: installs TypeScript
-npm run dev          # tsc --watch, recompiles src/ → assets/js/ on save
-npm run serve        # in another terminal: serves the root at :8000
+npm ci
+npm start            # builds with fresh wasm.fyi data and serves dist/
 ```
 
-Then visit <http://localhost:8000>. Serving (rather than opening the file
-directly) is required so the ES-module imports and the `data/stats.json` fetch
-resolve.
+Then visit <http://127.0.0.1:8000>. Use `npm run dev` in a second terminal to
+recompile TypeScript on save. Run `npm run build` again to refresh the HTML,
+CSS, or benchmark snapshot. `npm run serve` serves an existing build.
 
 Other scripts:
 
@@ -76,12 +76,12 @@ Other scripts:
 - `npm run sync:schema` - update only `v1/schema.json` and
   `v1/providers.schema.json`.
 - `npm run sync:check` - fail when any generated artifact is stale.
-- `npm run build` - compile, then assemble a clean `dist/` (the exact tree that
-  gets deployed).
+- `npm run build` - validate the checked-in data, compile TypeScript, and bake
+  the latest wasm.fyi runtime performance data into the deployable `dist/`.
 
 ## Wago data sync (the single source of truth)
 
-Every number and feature status on the page comes from
+The homepage conformance numbers and feature statuses come from
 [`data/stats.json`](data/stats.json), which is **generated** by
 `scripts/sync-stats.mjs` from wago's own published files:
 
@@ -113,10 +113,18 @@ Without a local source, the scripts use GitHub’s contents API when
 `WAGO_TOKEN`/`GITHUB_TOKEN` is set, or public raw URLs otherwise.
 `WAGO_REPO` and `WAGO_REF` override the remote target.
 
-At runtime `src/stats.ts` fetches `data/stats.json` and refreshes the numbers
-and the conformance table before `reveal.ts` animates them. The HTML ships with
-matching static defaults, so the page is still correct with JavaScript disabled
-or if the fetch fails.
+The homepage embeds the conformance figures and feature statuses in HTML.
+JavaScript animates those values when they come into view.
+
+### Runtime performance builds
+
+Each build reads the latest AMD Ryzen 7 7800X3D and Apple M4 Max results with
+both Wago and wazero from the wasm.fyi API. It matches rows by workload and binary, and calculates the
+geometric means from workloads measured across all engines shown for that
+metric. The generated HTML, `data/project.json`, and LLM metadata share that
+snapshot. The end-to-end chart uses the separate Wago whole-process capture.
+Builds require API access. The served site reads its benchmark rows directly
+from the generated HTML.
 
 ### Machine-readable and LLM-readable data
 
@@ -142,11 +150,12 @@ and generates the canonical fact layer and documentation routes. It deliberately
 fails when a source contract disappears instead of silently retaining stale
 copy. `scripts/sync-ai-metadata.mjs` then derives its artifacts from
 `data/facts.json`, `data/stats.json`,
-and the static fallback benchmark markup in `index.html`. It also rewrites the
+and the checked-in benchmark markup in `index.html`. It also rewrites the
 homepage's no-JavaScript headline stats and full conformance tracker. The
 benchmark publishers in the sibling wago repository already run `npm run sync`
 after rewriting that markup, so machine-readable comparisons update with the
-visible ones. `npm run build` fails if these generated artifacts are stale.
+visible ones. `npm run build` checks those source artifacts and regenerates the
+deployed metadata from the wasm.fyi results.
 
 ### Keeping it in sync automatically
 

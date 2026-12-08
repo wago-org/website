@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <meta name="theme-color" content="#1a1547" />
+        <meta name="theme-color" content="#0b0a10" />
 
         <!-- Parser-blocking by design: choose theme and launch phase before paint. -->
         <script src="/assets/js/head.js"></script>
@@ -64,13 +64,10 @@
             content="WebAssembly, made for Go."
         />
 
-        <link
-            rel="icon"
-            type="image/png"
-            href="/assets/wago-logo.png"
-            sizes="any"
-        />
-        <link rel="apple-touch-icon" href="/assets/wago-logo.png" />
+        <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+        <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
         <!-- AI-METADATA:START -->
@@ -98,7 +95,7 @@
                               "@id": "https://wago.sh/#org",
                               "name": "wago",
                               "url": "https://wago.sh/",
-                              "logo": "https://wago.sh/assets/wago-logo.png",
+                              "logo": "https://wago.sh/assets/brand/icon-512.png",
                               "sameAs": [
                                         "https://github.com/wago-org/wago"
                               ]
@@ -187,7 +184,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
             rel="stylesheet"
         />
 
@@ -195,6 +192,7 @@
         <link rel="stylesheet" href="/assets/css/tokens.css" />
         <link rel="stylesheet" href="/assets/css/components.css" />
         <link rel="stylesheet" href="/assets/css/sections.css" />
+        <link rel="stylesheet" href="/assets/css/brand.css" />
 
         <script type="module" src="/assets/js/main.js"></script>
 
@@ -254,15 +252,9 @@
         <div class="page">
             <!-- ░░░ NAV ░░░ -->
             <nav class="nav">
-                <div class="brand">
-                    <img
-                        class="brand__logo"
-                        src="/assets/wago-logo.png"
-                        alt=""
-                        width="38"
-                        height="38"
-                    /><span>wago</span>
-                </div>
+                <a class="brand" href="/" aria-label="wago home">
+                    <svg class="brand__mark" viewBox="0 0 240 240" width="34" height="34" aria-hidden="true"><defs><linearGradient id="tg-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#654ff0"/><stop offset="1" stop-color="#4a37d6"/></linearGradient><filter id="gl-nav" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M26 0 H76.0 A44 44 0 0 0 164.0 0 H214 Q240 0 240 26 V214 Q240 240 214 240 H26 Q0 240 0 214 V26 Q0 0 26 0 Z" fill="url(#tg-nav)"/><g filter="url(#gl-nav)" opacity=".8"><circle cx="56.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="40.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="120.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="136.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="168.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="184.0" cy="200.0" r="7.36" fill="#ffffff"/></g><circle cx="56.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="40.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="120.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="136.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="168.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="184.0" cy="200.0" r="7.36" fill="#ffffff"/></svg><svg class="brand__word" viewBox="0 0 280 90" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="3.8"/><circle cx="65" cy="5" r="3.8"/><circle cx="105" cy="5" r="3.8"/><circle cx="115" cy="5" r="3.8"/><circle cx="125" cy="5" r="3.8"/><circle cx="135" cy="5" r="3.8"/><circle cx="175" cy="5" r="3.8"/><circle cx="185" cy="5" r="3.8"/><circle cx="195" cy="5" r="3.8"/><circle cx="205" cy="5" r="3.8"/><circle cx="245" cy="5" r="3.8"/><circle cx="255" cy="5" r="3.8"/><circle cx="265" cy="5" r="3.8"/><circle cx="5" cy="15" r="3.8"/><circle cx="65" cy="15" r="3.8"/><circle cx="95" cy="15" r="3.8"/><circle cx="135" cy="15" r="3.8"/><circle cx="165" cy="15" r="3.8"/><circle cx="205" cy="15" r="3.8"/><circle cx="235" cy="15" r="3.8"/><circle cx="275" cy="15" r="3.8"/><circle cx="5" cy="25" r="3.8"/><circle cx="35" cy="25" r="3.8"/><circle cx="65" cy="25" r="3.8"/><circle cx="95" cy="25" r="3.8"/><circle cx="135" cy="25" r="3.8"/><circle cx="165" cy="25" r="3.8"/><circle cx="205" cy="25" r="3.8"/><circle cx="235" cy="25" r="3.8"/><circle cx="275" cy="25" r="3.8"/><circle cx="5" cy="35" r="3.8"/><circle cx="35" cy="35" r="3.8"/><circle cx="65" cy="35" r="3.8"/><circle cx="95" cy="35" r="3.8"/><circle cx="135" cy="35" r="3.8"/><circle cx="165" cy="35" r="3.8"/><circle cx="205" cy="35" r="3.8"/><circle cx="235" cy="35" r="3.8"/><circle cx="275" cy="35" r="3.8"/><circle cx="5" cy="45" r="3.8"/><circle cx="35" cy="45" r="3.8"/><circle cx="65" cy="45" r="3.8"/><circle cx="95" cy="45" r="3.8"/><circle cx="135" cy="45" r="3.8"/><circle cx="165" cy="45" r="3.8"/><circle cx="205" cy="45" r="3.8"/><circle cx="235" cy="45" r="3.8"/><circle cx="275" cy="45" r="3.8"/><circle cx="15" cy="55" r="3.8"/><circle cx="25" cy="55" r="3.8"/><circle cx="45" cy="55" r="3.8"/><circle cx="55" cy="55" r="3.8"/><circle cx="105" cy="55" r="3.8"/><circle cx="115" cy="55" r="3.8"/><circle cx="125" cy="55" r="3.8"/><circle cx="135" cy="55" r="3.8"/><circle cx="175" cy="55" r="3.8"/><circle cx="185" cy="55" r="3.8"/><circle cx="195" cy="55" r="3.8"/><circle cx="205" cy="55" r="3.8"/><circle cx="245" cy="55" r="3.8"/><circle cx="255" cy="55" r="3.8"/><circle cx="265" cy="55" r="3.8"/><circle cx="205" cy="65" r="3.8"/><circle cx="165" cy="75" r="3.8"/><circle cx="205" cy="75" r="3.8"/><circle cx="175" cy="85" r="3.8"/><circle cx="185" cy="85" r="3.8"/><circle cx="195" cy="85" r="3.8"/></svg>
+                </a>
                 <div class="nav__links">
                     <a class="nav__link" href="#features">Features</a>
                     <a class="nav__link" href="#performance">Benchmarks</a>
@@ -306,6 +298,8 @@
 
             <!-- ░░░ HERO ░░░ -->
             <header class="hero">
+                <div class="hero__grid" aria-hidden="true"></div>
+                <svg class="hero__mark" viewBox="0 0 240 240" width="120" height="120" aria-hidden="true"><defs><linearGradient id="tg-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#654ff0"/><stop offset="1" stop-color="#4a37d6"/></linearGradient><filter id="gl-hero" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M26 0 H76.0 A44 44 0 0 0 164.0 0 H214 Q240 0 240 26 V214 Q240 240 214 240 H26 Q0 240 0 214 V26 Q0 0 26 0 Z" fill="url(#tg-hero)"/><circle cx="24.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="24.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="40.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="56.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="72.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="88.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="104.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="120.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="136.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="152.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="168.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="184.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="200.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="24.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="40.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="56.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="72.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="88.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="104.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="120.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="136.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="152.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="168.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="184.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="200.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><circle cx="216.0" cy="216.0" r="6.08" fill="#ffffff" opacity="0.13"/><g filter="url(#gl-hero)" opacity=".8"><circle cx="56.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="152.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="152.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="40.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="56.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="152.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="152.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="56.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="120.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="136.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="168.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="184.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/></g><circle cx="56.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="136.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="152.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="152.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="40.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="56.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="152.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="168.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="104.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="152.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="200.0" cy="184.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="56.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="72.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="120.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="136.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="168.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/><circle cx="184.0" cy="200.0" r="6.08" fill="#ffffff" class="lit"/></svg>
                 <h1 class="hero__title">
                     <span class="hero__title-accent">WebAssembly,</span><br />made for Go.
                 </h1>
@@ -436,267 +430,6 @@
                 </div>
             </header>
 
-            <!-- ░░░ EDITOR ░░░ -->
-            <section class="codeblock" data-editor>
-                <div class="editor">
-                    <div class="editor__bar">
-                        <div
-                            class="editor__tabs"
-                            role="tablist"
-                            aria-label="Files"
-                        >
-                            <button
-                                class="etab is-active"
-                                type="button"
-                                role="tab"
-                                aria-selected="true"
-                                data-tab="go"
-                            >
-                                main.go
-                            </button>
-                            <button
-                                class="etab"
-                                type="button"
-                                role="tab"
-                                aria-selected="false"
-                                data-tab="ts"
-                            >
-                                fib.ts
-                            </button>
-                            <button
-                                class="etab"
-                                type="button"
-                                role="tab"
-                                aria-selected="false"
-                                data-tab="wat"
-                            >
-                                fib.wat
-                            </button>
-                            <button
-                                class="etab"
-                                type="button"
-                                role="tab"
-                                aria-selected="false"
-                                data-tab="asm"
-                            >
-                                x86-64
-                            </button>
-                        </div>
-                        <div class="editor__actions">
-                            <button
-                                class="editor__icon"
-                                type="button"
-                                data-expand
-                                aria-label="Expand editor"
-                                aria-expanded="false"
-                            >
-                                <svg
-                                    class="i-open"
-                                    viewBox="0 0 24 24"
-                                    width="15"
-                                    height="15"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"
-                                    />
-                                </svg>
-                                <svg
-                                    class="i-close"
-                                    viewBox="0 0 24 24"
-                                    width="15"
-                                    height="15"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M20 9h-5V4M4 9h5V4M20 15h-5v5M4 15h5v5"
-                                    />
-                                </svg>
-                            </button>
-                            <button
-                                class="editor__run"
-                                type="button"
-                                data-run
-                                aria-label="Run example"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="11"
-                                    height="11"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M8 5v14l11-7z" />
-                                </svg>
-                                <span data-run-label>Run</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="editor__scroll" data-scroll>
-                        <div class="editor__code">
-                            <pre
-                                class="epanel"
-                                role="tabpanel"
-                                data-panel="ts"
-                                hidden
-                            ><span class="tok-n">export function</span> <span class="tok-f">fib</span>(n: <span class="tok-t">i32</span>): <span class="tok-t">i64</span> {
-  <span class="tok-n">if</span> (n &lt; <span class="tok-n">2</span>) <span class="tok-n">return</span> &lt;<span class="tok-t">i64</span>&gt;n
-  <span class="tok-n">return</span> <span class="tok-f">fib</span>(n - <span class="tok-n">1</span>) + <span class="tok-f">fib</span>(n - <span class="tok-n">2</span>)
-}</pre>
-                            <pre
-                                class="epanel"
-                                role="tabpanel"
-                                data-panel="wat"
-                                hidden
-                            ><span class="tok-c">;; fib — recursion across the call/return boundary</span>
-(module
-  (func <span class="tok-t">$fib</span> (export <span class="tok-s">"fib"</span>) (param <span class="tok-t">$n</span> i32) (result i64)
-    <span class="tok-f">local.get</span> <span class="tok-t">$n</span>
-    <span class="tok-f">i32.const</span> <span class="tok-n">2</span>
-    <span class="tok-f">i32.lt_s</span>
-    (if (result i64)
-      (then
-        <span class="tok-f">local.get</span> <span class="tok-t">$n</span>
-        <span class="tok-f">i64.extend_i32_s</span>
-      )
-      (else
-        <span class="tok-f">local.get</span> <span class="tok-t">$n</span>
-        <span class="tok-f">i32.const</span> <span class="tok-n">1</span>
-        <span class="tok-f">i32.sub</span>
-        <span class="tok-f">call</span> <span class="tok-t">$fib</span>
-        <span class="tok-f">local.get</span> <span class="tok-t">$n</span>
-        <span class="tok-f">i32.const</span> <span class="tok-n">2</span>
-        <span class="tok-f">i32.sub</span>
-        <span class="tok-f">call</span> <span class="tok-t">$fib</span>
-        <span class="tok-f">i64.add</span>
-      )
-    )
-  )
-)</pre>
-                            <pre
-                                class="epanel"
-                                role="tabpanel"
-                                data-panel="asm"
-                                hidden
-                            ><span class="tok-c">; objdump -M intel · wago Railshot backend · 163 bytes</span>
-<span class="tok-c">  0:</span>  <span class="tok-f">mov</span>    rbx,rsi                    <span class="tok-c">; host adapter</span>
-<span class="tok-c">  3:</span>  <span class="tok-f">push</span>   rcx
-<span class="tok-c">  4:</span>  <span class="tok-f">mov</span>    rax,QWORD PTR [rdi]        <span class="tok-c">; load n</span>
-<span class="tok-c">  7:</span>  <span class="tok-f">call</span>   <span class="tok-n">0x11</span>                     <span class="tok-c">; enter fib</span>
-<span class="tok-c">  c:</span>  <span class="tok-f">pop</span>    rcx
-<span class="tok-c">  d:</span>  <span class="tok-f">mov</span>    QWORD PTR [rcx],rax        <span class="tok-c">; write result</span>
-<span class="tok-c"> 10:</span>  <span class="tok-f">ret</span>
-<span class="tok-c"> 11:</span>  <span class="tok-f">sub</span>    rsp,<span class="tok-n">0x18</span>                 <span class="tok-c">; internal entry</span>
-<span class="tok-c"> 18:</span>  <span class="tok-f">mov</span>    rsi,QWORD PTR [rbx-<span class="tok-n">0x48</span>]
-<span class="tok-c"> 1c:</span>  <span class="tok-f">cmp</span>    rsp,rsi                    <span class="tok-c">; stack guard</span>
-<span class="tok-c"> 1f:</span>  <span class="tok-f">jb</span>     <span class="tok-n">0x80</span>
-<span class="tok-c"> 25:</span>  <span class="tok-f">mov</span>    r12d,eax
-<span class="tok-c"> 28:</span>  <span class="tok-f">mov</span>    DWORD PTR [rsp],r12d
-<span class="tok-c"> 2c:</span>  <span class="tok-f">cmp</span>    r12d,<span class="tok-n">0x2</span>                 <span class="tok-c">; n &lt; 2?</span>
-<span class="tok-c"> 30:</span>  <span class="tok-f">jge</span>    <span class="tok-n">0x3e</span>
-<span class="tok-c"> 36:</span>  <span class="tok-f">movsxd</span> rbp,r12d                  <span class="tok-c">; base case</span>
-<span class="tok-c"> 39:</span>  <span class="tok-f">jmp</span>    <span class="tok-n">0x75</span>
-<span class="tok-c"> 3e:</span>  <span class="tok-f">mov</span>    edi,r12d
-<span class="tok-c"> 41:</span>  <span class="tok-f">sub</span>    edi,<span class="tok-n">0x1</span>                  <span class="tok-c">; n - 1</span>
-<span class="tok-c"> 44:</span>  <span class="tok-f">mov</span>    rax,rdi
-<span class="tok-c"> 47:</span>  <span class="tok-f">call</span>   <span class="tok-n">0x11</span>                     <span class="tok-c">; fib(n - 1)</span>
-<span class="tok-c"> 4c:</span>  <span class="tok-f">mov</span>    rdi,rax
-<span class="tok-c"> 4f:</span>  <span class="tok-f">mov</span>    r12d,DWORD PTR [rsp]
-<span class="tok-c"> 53:</span>  <span class="tok-f">mov</span>    esi,r12d
-<span class="tok-c"> 56:</span>  <span class="tok-f">sub</span>    esi,<span class="tok-n">0x2</span>                  <span class="tok-c">; n - 2</span>
-<span class="tok-c"> 59:</span>  <span class="tok-f">mov</span>    QWORD PTR [rsp+<span class="tok-n">0x8</span>],rdi
-<span class="tok-c"> 5e:</span>  <span class="tok-f">mov</span>    rax,rsi
-<span class="tok-c"> 61:</span>  <span class="tok-f">call</span>   <span class="tok-n">0x11</span>                     <span class="tok-c">; fib(n - 2)</span>
-<span class="tok-c"> 66:</span>  <span class="tok-f">mov</span>    rdi,rax
-<span class="tok-c"> 69:</span>  <span class="tok-f">mov</span>    r12d,DWORD PTR [rsp]
-<span class="tok-c"> 6d:</span>  <span class="tok-f">mov</span>    rbp,rdi
-<span class="tok-c"> 70:</span>  <span class="tok-f">add</span>    rbp,QWORD PTR [rsp+<span class="tok-n">0x8</span>] <span class="tok-c">; sum</span>
-<span class="tok-c"> 75:</span>  <span class="tok-f">mov</span>    rax,rbp
-<span class="tok-c"> 78:</span>  <span class="tok-f">add</span>    rsp,<span class="tok-n">0x18</span>
-<span class="tok-c"> 7f:</span>  <span class="tok-f">ret</span>
-<span class="tok-c"> 80:</span>  <span class="tok-f">mov</span>    eax,<span class="tok-n">0x0</span>                  <span class="tok-c">; cold trap path</span>
-<span class="tok-c"> 85:</span>  <span class="tok-f">jmp</span>    <span class="tok-n">0x8a</span>
-<span class="tok-c"> 8a:</span>  <span class="tok-f">mov</span>    rsi,QWORD PTR [rbx-<span class="tok-n">0x68</span>]
-<span class="tok-c"> 8e:</span>  <span class="tok-f">mov</span>    DWORD PTR [rsi+<span class="tok-n">0x10</span>],<span class="tok-n">0x1</span>
-<span class="tok-c"> 95:</span>  <span class="tok-f">mov</span>    DWORD PTR [rsi+<span class="tok-n">0x14</span>],eax
-<span class="tok-c"> 98:</span>  <span class="tok-f">mov</span>    DWORD PTR [rsi],<span class="tok-n">0xd</span>
-<span class="tok-c"> 9e:</span>  <span class="tok-f">mov</span>    rsp,QWORD PTR [rbx-<span class="tok-n">0x18</span>]
-<span class="tok-c"> a2:</span>  <span class="tok-f">ret</span></pre>
-                            <pre
-                                class="epanel"
-                                role="tabpanel"
-                                data-panel="go"
-                            ><span class="tok-c">// compile, instantiate &amp; run wasm, no cgo</span>
-compiled, err := wago.<span class="tok-f">Compile</span>(<span class="tok-n">nil</span>, wasmBytes)
-<span class="tok-n">if</span> err != <span class="tok-n">nil</span> { <span class="tok-f">panic</span>(err) }
-<span class="tok-n">defer</span> compiled.<span class="tok-f">Close</span>()
-
-inst, err := wago.<span class="tok-f">Instantiate</span>(compiled)
-<span class="tok-n">if</span> err != <span class="tok-n">nil</span> { <span class="tok-f">panic</span>(err) }
-<span class="tok-n">defer</span> inst.<span class="tok-f">Close</span>()
-
-out, err := inst.<span class="tok-f">Invoke</span>(<span class="tok-s">"fib"</span>, wago.<span class="tok-f">I32</span>(<span class="tok-n">30</span>))
-<span class="tok-n">if</span> err != <span class="tok-n">nil</span> { <span class="tok-f">panic</span>(err) }
-fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out[<span class="tok-n">0</span>])) <span class="tok-c">// → 832040</span></pre>
-                        </div>
-                    </div>
-                    <div
-                        class="editor__console"
-                        data-console
-                        hidden
-                        aria-live="polite"
-                    ></div>
-                </div>
-            </section>
-
-            <!-- ░░░ STATS ░░░ -->
-            <section class="stats" data-stats>
-                <div class="stat">
-                    <div class="stat__num stat__num--lilac">
-                        <span data-count data-target="57" data-stat="files"
-                            >57</span
-                        ><span class="stat__num-sub" data-stat-total>/57</span>
-                    </div>
-                    <div class="stat__label">MVP files pass</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num stat__num--green">
-                        <span
-                            data-count
-                            data-target="16592"
-                            data-stat="assertions"
-                            >16,592</span
-                        >
-                    </div>
-                    <div class="stat__label">MVP assertions passed</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num stat__num--pink">0</div>
-                    <div class="stat__label">lines of cgo</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num stat__num--lilac">
-                        <span
-                            data-count
-                            data-target="7"
-                            data-stat="platforms"
-                            >7</span
-                        >
-                    </div>
-                    <div class="stat__label">native runtime targets</div>
-                </div>
-            </section>
-
             <!-- ░░░ FEATURES ░░░ -->
             <section id="features" class="section">
                 <h2 class="section__title">
@@ -711,15 +444,12 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                     <div class="fcard">
                         <div class="fcard__icon fcard__icon--lilac">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="7" y="7" width="10" height="10" rx="2" />
-                                <rect x="10.5" y="10.5" width="3" height="3" />
-                                <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" />
+                                <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
                             </svg>
                         </div>
-                        <h3 class="fcard__title">Native x86-64, ARM64 &amp; RISC-V</h3>
+                        <h3 class="fcard__title">Works with TinyGo</h3>
                         <p class="fcard__body">
-                            Compiles straight to native code for all three
-                            architectures in milliseconds, with no warmup.
+                            Embed wago in TinyGo builds too! Perfect for tiny binaries.
                         </p>
                     </div>
                     <div class="fcard">
@@ -729,10 +459,9 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                                 <path stroke-width="1.35" d="M12 13c.6 0 .5 3 1.2 3s.7-2.5 1.3-2.5.7 2.5 1.3 2.5.6-3 1.2-3" />
                             </svg>
                         </div>
-                        <h3 class="fcard__title">WebAssembly 3.0</h3>
+                        <h3 class="fcard__title">WebAssembly 3.0+</h3>
                         <p class="fcard__body">
-                            Full support for the WebAssembly 1.0, 2.0, and 3.0 standard, on by
-                            default.
+                            Also, you can toggle support on and off. Only use what you want.
                         </p>
                     </div>
                     <div class="fcard">
@@ -744,7 +473,7 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                         </div>
                         <h3 class="fcard__title">Singlepass Backend</h3>
                         <p class="fcard__body">
-                            Absurdly fast and light. Low memory, high throughput, and competative performance.
+                            Absurdly fast and light, with enough punch to beat V8 and friends.
                         </p>
                     </div>
                     <div class="fcard">
@@ -769,7 +498,7 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                         </div>
                         <h3 class="fcard__title">Plugin API</h3>
                         <p class="fcard__body">
-                            Anything is possible. Need HTTP? Install it. Want AVX-512 support? Implement it. We also have a package manager to boot.
+                            Supports custom Wasm instructions like AVX&#8209;512, plus things like HTTP.
                         </p>
                     </div>
                     <div class="fcard">
@@ -782,7 +511,7 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                         </div>
                         <h3 class="fcard__title">3rd-Party Tests</h3>
                         <p class="fcard__body">
-                            We run the Official WebAssembly test suite along with the entire wazero and wasmtime suites. We pass everything.
+                            We pass the official WebAssembly suite, plus all of wazero's and wasmtime's.
                         </p>
                     </div>
                 </div>
@@ -795,14 +524,12 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                         <div class="eyebrow">Conformance</div>
                         <h2 class="split__title">We show our work</h2>
                         <p class="split__body">
-                            wago tracks the official
+                            According to the official
                             <code
                                 class="code-inline"
                                 style="background: var(--panel-2)"
                                 >WebAssembly/testsuite</code
-                            >
-                            file by file. The numbers here come straight from
-                            the engine's own test run.
+                            >, we pass
                         </p>
                         <div class="bignum">
                             <span class="bignum__val"
@@ -814,7 +541,7 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                                 ><span class="bignum__pct">%</span></span
                             >
                             <span class="bignum__note"
-                                >applicable MVP files pass</span
+                                >wasm 3.0 files</span
                             >
                         </div>
                         <div class="bar">
@@ -825,14 +552,6 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                                 data-stat-bar
                             ></div>
                         </div>
-                        <a
-                            class="link-accent"
-                            style="margin-top: 22px"
-                            href="https://github.com/wago-org/wago/blob/main/SPECTEST.md"
-                            target="_blank"
-                            rel="noopener"
-                            >→ Read the full SPECTEST.md</a
-                        >
                     </div>
                     <div class="vtracker" data-versions>
                         <details class="vgroup" name="wasm-versions">
@@ -840,7 +559,7 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                                 <span class="vgroup__headrow">
                                     <span class="vgroup__chevron" aria-hidden="true"></span>
                                     <span class="vgroup__title">WebAssembly 1.0</span>
-                                    <span class="vgroup__sub">MVP feature details · historical (bd742cd)</span>
+                                    <span class="vgroup__sub">finished features</span>
                                     <span class="vgroup__count">17/17</span>
                                     <span class="tag tag--pass">pass</span>
                                 </span>
@@ -1164,84 +883,62 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
                             Up and running in one command
                         </h2>
                         <p class="split__body">
-                            Add wago to your module and embed it, or drive the
-                            engine straight from the CLI to run, compile, or
-                            validate any <code class="code-inline">.wasm</code>.
+                            Embed it in Go, or run any
+                            <code class="code-inline">.wasm</code> from the CLI.
                         </p>
                     </div>
                     <div class="panes">
-                        <div class="pane-cta" data-phase="pre">
-                            <a
-                                class="btn btn--primary"
-                                href="https://docs.wago.sh/"
-                                >Try now →</a
-                            >
+                        <div class="pane install-card">
+                            <div class="vs__tabs install-tabs" role="tablist" aria-label="Installation method" data-tabs>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-unix" aria-controls="install-panel-unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-windows" aria-controls="install-panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+                                <button class="vs__tab" type="button" role="tab" id="install-tab-go" aria-controls="install-panel-go" aria-selected="false" tabindex="-1">Go</button>
+                            </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-unix" aria-labelledby="install-tab-unix">
+                                    <p class="term__c"># install the cli</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> curl -fsSL https://install.wago.sh/unix | sh</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="curl -fsSL https://install.wago.sh/unix | sh">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># run any .wasm</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> wago fib.wasm 30</pre>
+                                    </div>
+                                    <p class="term__out">832040</p>
+                                </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-windows" aria-labelledby="install-tab-windows" hidden>
+                                    <p class="term__c"># install the cli</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> irm https://install.wago.sh/ps | iex</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="irm https://install.wago.sh/ps | iex">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># run any .wasm</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> wago fib.wasm 30</pre>
+                                    </div>
+                                    <p class="term__out">832040</p>
+                                </div>
+                                <div class="install-command term" role="tabpanel" id="install-panel-go" aria-labelledby="install-tab-go" hidden>
+                                    <p class="term__c"># add wago to your module</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body"><span class="pane__prompt">$</span> go get github.com/wago-org/wago</pre>
+                                        <button class="copybtn install-command__copy" type="button" data-copy="go get github.com/wago-org/wago">
+                                            <span data-copy-label>copy ⧉</span>
+                                        </button>
+                                    </div>
+                                    <p class="term__c"># then, in your Go code</p>
+                                    <div class="term__row">
+                                        <pre class="pane__body">mod, err := wago.Compile(nil, wasmBytes)</pre>
+                                    </div>
+                                </div>
+                            <a class="install-card__foot" href="https://docs.wago.sh/getting-started">
+                                <span>New here? Read the quick start</span><span aria-hidden="true">→</span>
+                            </a>
                         </div>
-                        <div class="pane">
-                            <div
-                                class="vs__tabs install-tabs"
-                                role="tablist"
-                                aria-label="Installation platform"
-                                data-tabs
-                            >
-                                <button
-                                    class="vs__tab"
-                                    type="button"
-                                    role="tab"
-                                    id="install-tab-unix"
-                                    aria-controls="install-panel-unix"
-                                    aria-selected="true"
-                                    tabindex="0"
-                                >
-                                    macOS / Linux
-                                </button>
-                                <button
-                                    class="vs__tab"
-                                    type="button"
-                                    role="tab"
-                                    id="install-tab-windows"
-                                    aria-controls="install-panel-windows"
-                                    aria-selected="false"
-                                    tabindex="-1"
-                                >
-                                    Windows
-                                </button>
-                            </div>
-                            <div
-                                class="install-command"
-                                role="tabpanel"
-                                id="install-panel-unix"
-                                aria-labelledby="install-tab-unix"
-                            >
-                                <pre class="pane__body"><span class="pane__prompt">$</span> curl -fsSL https://install.wago.sh/unix | sh</pre>
-                                <button
-                                    class="copybtn install-command__copy"
-                                    type="button"
-                                    data-copy="curl -fsSL https://install.wago.sh/unix | sh"
-                                >
-                                    <span data-copy-label>copy ⧉</span>
-                                </button>
-                            </div>
-                            <div
-                                class="install-command"
-                                role="tabpanel"
-                                id="install-panel-windows"
-                                aria-labelledby="install-tab-windows"
-                                hidden
-                            >
-                                <pre class="pane__body"><span class="pane__prompt">PS&gt;</span> irm https://install.wago.sh/ps | iex</pre>
-                                <button
-                                    class="copybtn install-command__copy"
-                                    type="button"
-                                    data-copy="irm https://install.wago.sh/ps | iex"
-                                >
-                                    <span data-copy-label>copy ⧉</span>
-                                </button>
-                            </div>
-                        </div>
-                        <a class="install-guide" href="https://docs.wago.sh"
-                            >Read the quick start guide →</a
-                        >
                     </div>
                 </div>
             </section>
@@ -1250,15 +947,14 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
             <section id="latency" class="section">
                 <div class="split split--startup">
                     <div>
-                        <div class="split__eyebrow">End-to-end latency</div>
+                        <div class="split__eyebrow">Start to finish</div>
                         <h2 class="split__title">
-                            Fresh process in
-                            <span class="section__title-accent">milliseconds</span>
+                            Done before you
+                            <span class="section__title-accent">blink</span>
                         </h2>
                         <p class="split__body">
-                            The whole process, from spawn to exit, timed
-                            end-to-end across six real workloads. Process
-                            startup and execution are measured together.
+                            I tried to find workloads where wago loses end to
+                            end, but it's hard to do.
                         </p>
                     </div>
                     <div class="chartcard">
@@ -25634,15 +25330,9 @@ fmt.<span class="tok-f">Println</span>(wago.<span class="tok-f">AsI64</span>(out
             <!-- ░░░ FOOTER ░░░ -->
             <footer class="footer">
                 <div class="footer__brand">
-                    <img
-                        class="brand__logo brand__logo--sm"
-                        src="/assets/wago-logo.png"
-                        alt=""
-                        width="36"
-                        height="36"
-                    />
+                    <svg class="brand__mark" viewBox="0 0 240 240" width="32" height="32" aria-hidden="true"><defs><linearGradient id="tg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#654ff0"/><stop offset="1" stop-color="#4a37d6"/></linearGradient><filter id="gl-foot" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M26 0 H76.0 A44 44 0 0 0 164.0 0 H214 Q240 0 240 26 V214 Q240 240 214 240 H26 Q0 240 0 214 V26 Q0 0 26 0 Z" fill="url(#tg-foot)"/><g filter="url(#gl-foot)" opacity=".8"><circle cx="56.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="40.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="120.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="136.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="168.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="184.0" cy="200.0" r="7.36" fill="#ffffff"/></g><circle cx="56.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="136.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="152.0" r="7.36" fill="#ffffff"/><circle cx="40.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="168.0" r="7.36" fill="#ffffff"/><circle cx="104.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="152.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="200.0" cy="184.0" r="7.36" fill="#ffffff"/><circle cx="56.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="72.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="120.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="136.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="168.0" cy="200.0" r="7.36" fill="#ffffff"/><circle cx="184.0" cy="200.0" r="7.36" fill="#ffffff"/></svg>
                     <div>
-                        <div class="footer__name">wago</div>
+                        <div class="footer__name"><span class="sr-only">wago</span><svg class="footer__word" viewBox="0 0 280 90" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="3.8"/><circle cx="65" cy="5" r="3.8"/><circle cx="105" cy="5" r="3.8"/><circle cx="115" cy="5" r="3.8"/><circle cx="125" cy="5" r="3.8"/><circle cx="135" cy="5" r="3.8"/><circle cx="175" cy="5" r="3.8"/><circle cx="185" cy="5" r="3.8"/><circle cx="195" cy="5" r="3.8"/><circle cx="205" cy="5" r="3.8"/><circle cx="245" cy="5" r="3.8"/><circle cx="255" cy="5" r="3.8"/><circle cx="265" cy="5" r="3.8"/><circle cx="5" cy="15" r="3.8"/><circle cx="65" cy="15" r="3.8"/><circle cx="95" cy="15" r="3.8"/><circle cx="135" cy="15" r="3.8"/><circle cx="165" cy="15" r="3.8"/><circle cx="205" cy="15" r="3.8"/><circle cx="235" cy="15" r="3.8"/><circle cx="275" cy="15" r="3.8"/><circle cx="5" cy="25" r="3.8"/><circle cx="35" cy="25" r="3.8"/><circle cx="65" cy="25" r="3.8"/><circle cx="95" cy="25" r="3.8"/><circle cx="135" cy="25" r="3.8"/><circle cx="165" cy="25" r="3.8"/><circle cx="205" cy="25" r="3.8"/><circle cx="235" cy="25" r="3.8"/><circle cx="275" cy="25" r="3.8"/><circle cx="5" cy="35" r="3.8"/><circle cx="35" cy="35" r="3.8"/><circle cx="65" cy="35" r="3.8"/><circle cx="95" cy="35" r="3.8"/><circle cx="135" cy="35" r="3.8"/><circle cx="165" cy="35" r="3.8"/><circle cx="205" cy="35" r="3.8"/><circle cx="235" cy="35" r="3.8"/><circle cx="275" cy="35" r="3.8"/><circle cx="5" cy="45" r="3.8"/><circle cx="35" cy="45" r="3.8"/><circle cx="65" cy="45" r="3.8"/><circle cx="95" cy="45" r="3.8"/><circle cx="135" cy="45" r="3.8"/><circle cx="165" cy="45" r="3.8"/><circle cx="205" cy="45" r="3.8"/><circle cx="235" cy="45" r="3.8"/><circle cx="275" cy="45" r="3.8"/><circle cx="15" cy="55" r="3.8"/><circle cx="25" cy="55" r="3.8"/><circle cx="45" cy="55" r="3.8"/><circle cx="55" cy="55" r="3.8"/><circle cx="105" cy="55" r="3.8"/><circle cx="115" cy="55" r="3.8"/><circle cx="125" cy="55" r="3.8"/><circle cx="135" cy="55" r="3.8"/><circle cx="175" cy="55" r="3.8"/><circle cx="185" cy="55" r="3.8"/><circle cx="195" cy="55" r="3.8"/><circle cx="205" cy="55" r="3.8"/><circle cx="245" cy="55" r="3.8"/><circle cx="255" cy="55" r="3.8"/><circle cx="265" cy="55" r="3.8"/><circle cx="205" cy="65" r="3.8"/><circle cx="165" cy="75" r="3.8"/><circle cx="205" cy="75" r="3.8"/><circle cx="175" cy="85" r="3.8"/><circle cx="185" cy="85" r="3.8"/><circle cx="195" cy="85" r="3.8"/></svg></div>
                         <div class="footer__tag">
                             WebAssembly, made for Go. · MPL 2.0
                         </div>

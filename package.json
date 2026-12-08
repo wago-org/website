@@ -5,7 +5,7 @@
     "type": "module",
     "description": "WebAssembly, made for Go.",
     "scripts": {
-        "build": "WAGO_REF=\"${WAGO_REF:-$(node -p \"require('./data/facts.json').source.commit\")}\" npm run sync:check && npm run test:metadata && npm run verify:corpora && rm -rf dist && mkdir -p dist && cp -r assets corpora data discord v1 facts.md compatibility.md security.md benchmarks.md CNAME robots.txt site.webmanifest dist/ && tsc --outDir dist/assets/js && node scripts/sync-ai-metadata.mjs --dist",
+        "build": "WAGO_REF=\"${WAGO_REF:-$(node -p \"require('./data/facts.json').source.commit\")}\" npm run sync:check && npm run test:metadata && npm run verify:corpora && rm -rf dist && mkdir -p dist && cp -r assets corpora data discord v1 facts.md compatibility.md security.md benchmarks.md CNAME robots.txt site.webmanifest dist/ && tsc --outDir dist/assets/js && node scripts/sync-ai-metadata.mjs --dist && node scripts/build-old-site.mjs",
         "dev": "tsc --watch --preserveWatchOutput --outDir dist/assets/js",
         "typecheck": "tsc --noEmit",
         "test:stats": "node --test scripts/stats-parsers.test.mjs",

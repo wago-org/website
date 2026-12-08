@@ -66,6 +66,10 @@ Then visit <http://127.0.0.1:8000>. Use `npm run dev` in a second terminal to
 recompile TypeScript on save. Run `npm run build` again to refresh the HTML,
 CSS, or benchmark snapshot. `npm run serve` serves an existing build.
 
+`/old/` serves the last production site before the redesign, including its
+original assets and benchmark snapshot. The build assembles it from commit
+`f06bd12`, which must be available in the local Git history.
+
 Other scripts:
 
 - `npm run typecheck` - type-check without emitting.

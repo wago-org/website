@@ -35,6 +35,8 @@ jobs:
           # Reusable sync callers push during their run. Resolve main again so
           # this build includes that commit rather than the caller's old SHA.
           ref: ${{ inputs.ref || 'main' }}
+          # The build also serves a pinned pre-redesign site under /old/.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4

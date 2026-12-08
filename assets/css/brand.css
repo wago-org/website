@@ -36,6 +36,8 @@
     --mark-b: #7a66ff;
     --glow: rgba(101, 79, 240, 0.2);
     --dot: rgba(255, 255, 255, 0.07);
+    --twinkle: #c9bfff;
+    --twinkle-glow: rgba(122, 102, 255, 0.85);
 }
 
 :root[data-theme="light"] {
@@ -70,6 +72,8 @@
     --mark-b: #4a37d6;
     --glow: rgba(101, 79, 240, 0.12);
     --dot: rgba(40, 30, 90, 0.08);
+    --twinkle: #7a66ff;
+    --twinkle-glow: rgba(101, 79, 240, 0.4);
 }
 
 /* One soft violet glow at the top of the page replaces the sparkle field. */
@@ -161,13 +165,7 @@ body {
     top: -40px;
     width: min(1200px, 140%);
     height: 560px;
-    /* parallax (src/dots.ts): drifts against the pointer and lags the scroll */
-    transform: translate3d(
-        calc(-50% + var(--px, 0) * -18px),
-        calc(var(--py, 0) * -14px + var(--sy, 0px) * 0.35),
-        0
-    );
-    will-change: transform;
+    transform: translateX(-50%);
     z-index: 0;
     pointer-events: none;
     background-image: radial-gradient(circle, var(--dot) 3.4px, transparent 3.8px);
@@ -184,15 +182,25 @@ body {
     width: 112px;
     height: 112px;
     margin: 0 auto 28px;
-    filter: drop-shadow(
-        calc(var(--px, 0) * -10px) calc(18px + var(--py, 0) * -8px) 40px rgba(101, 79, 240, 0.35)
-    );
-    /* parallax: the tile is "in front", so it follows the pointer and tilts toward it */
-    transform: perspective(600px)
-        translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 8px), 0)
-        rotateY(calc(var(--px, 0) * 10deg))
-        rotateX(calc(var(--py, 0) * -10deg));
-    will-change: transform;
+    filter: drop-shadow(0 18px 40px rgba(101, 79, 240, 0.35));
+}
+/* Twinkles (src/dots.ts): single grid dots that light up and fade, placed
+   exactly on the grid's dots and inheriting its edge fade. */
+.hero__twinkle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--twinkle);
+    box-shadow: 0 0 8px 1px var(--twinkle-glow);
+    opacity: 0;
+    animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    45% { opacity: 1; transform: scale(1); }
+    70% { opacity: 0.15; transform: scale(0.8); }
 }
 /* the lit dots ripple on, left to right, like the README banner */
 .hero__mark .lit {
@@ -256,7 +264,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero__mark .lit {
+    .hero__mark .lit,
+    .hero__twinkle {
         animation: none;
     }
 

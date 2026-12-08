@@ -1,57 +1,44 @@
-// Hero parallax: the dot grid sits "behind" the page and the tile sits "in
-// front", so moving the mouse shifts them in opposite directions (and tilts
-// the tile a little), and scrolling lets the grid lag behind the content.
-// This only sets CSS variables on .hero; brand.css turns them into transforms:
-//   --px, --py  pointer position across the hero, eased, -1..1
-//   --sy        scroll offset in px while the hero is on screen
+// Hero dot grid twinkle: a few dots of the faint background grid light up and
+// fade out at random, like idle LEDs on a panel. Each twinkle is a small span
+// placed exactly on a grid dot (20px pitch, dots centred at 10 + 20k) inside
+// .hero__grid, so it inherits the grid's edge fade. When a span finishes one
+// blink it jumps to another random dot, so the pattern never repeats.
+
+const PITCH = 20;
+const COUNT = 26;
 
 export function initDots(): void {
-    const hero = document.querySelector<HTMLElement>(".hero");
-    if (!hero) return;
+    const grid = document.querySelector<HTMLElement>(".hero__grid");
+    if (!grid) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let tx = 0, ty = 0;   // target pointer, -1..1
-    let x = 0, y = 0;     // eased pointer
-    let frame = 0;
-
-    const step = (): void => {
-        x += (tx - x) * 0.08;
-        y += (ty - y) * 0.08;
-        hero.style.setProperty("--px", x.toFixed(4));
-        hero.style.setProperty("--py", y.toFixed(4));
-        frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0;
+    // Pick a dot, favouring the middle of the grid where the fade lets it show.
+    const place = (el: HTMLElement): void => {
+        const cols = Math.floor(grid.clientWidth / PITCH);
+        const rows = Math.floor(grid.clientHeight / PITCH);
+        let c = 0, r = 0;
+        for (let tries = 0; tries < 20; tries++) {
+            c = Math.floor(Math.random() * cols);
+            r = Math.floor(Math.random() * rows);
+            const dx = (c + 0.5) / cols - 0.5;
+            const dy = (r + 0.5) / rows - 0.4;
+            if ((dx / 0.36) ** 2 + (dy / 0.36) ** 2 < 1) break;
+        }
+        el.style.left = `${c * PITCH + PITCH / 2}px`;
+        el.style.top = `${r * PITCH + PITCH / 2}px`;
+        el.style.setProperty("--tw-dur", `${(2.4 + Math.random() * 2.8).toFixed(2)}s`);
     };
-    const kick = (): void => {
-        if (!frame) frame = requestAnimationFrame(step);
-    };
 
-    // Pointer: mouse and pen only (touch has no hover to follow).
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        hero.addEventListener("pointermove", (e: PointerEvent) => {
-            if (e.pointerType === "touch") return;
-            const r = hero.getBoundingClientRect();
-            tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-            ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-            kick();
+    for (let i = 0; i < COUNT; i++) {
+        const el = document.createElement("span");
+        el.className = "hero__twinkle";
+        place(el);
+        // spread the first blinks out so they don't all start together
+        el.style.animationDelay = `${(Math.random() * 5).toFixed(2)}s`;
+        el.addEventListener("animationiteration", () => {
+            el.style.animationDelay = "0s";
+            place(el);
         });
-        hero.addEventListener("pointerleave", () => {
-            tx = 0;
-            ty = 0;
-            kick();
-        });
+        grid.appendChild(el);
     }
-
-    // Scroll: works on every device; capped to the hero's own height.
-    let ticking = false;
-    const onScroll = (): void => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            ticking = false;
-            const sy = Math.min(window.scrollY, hero.offsetHeight + hero.offsetTop);
-            hero.style.setProperty("--sy", `${sy.toFixed(1)}px`);
-        });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
 }

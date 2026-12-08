@@ -3,7 +3,7 @@
   <defs>
     <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="600" cy="94" r="560"
                     gradientTransform="translate(0 38) scale(1 .6)">
-      <stop stop-color="#654ff0" stop-opacity=".24"/>
+      <stop stop-color="#654ff0" stop-opacity=".10"/>
       <stop offset="1" stop-color="#654ff0" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -17,7 +17,7 @@
       <rect x="70" y="18" width="1060" height="560" fill="url(#fade)"/>
     </mask>
     <radialGradient id="halo">
-      <stop stop-color="#6d5cff" stop-opacity=".44"/>
+      <stop stop-color="#6d5cff" stop-opacity=".14"/>
       <stop offset="1" stop-color="#6d5cff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="headline" x2="100%" y2="0%">

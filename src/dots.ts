@@ -21,12 +21,12 @@ export function initDots(): void {
             c = Math.floor(Math.random() * cols);
             r = 4 + Math.floor(Math.random() * (rows - 4)); // keep clear of the nav above the hero
             const dx = (c + 0.5) / cols - 0.5;
-            const dy = (r + 0.5) / rows - 0.4;
-            if ((dx / 0.42) ** 2 + (dy / 0.42) ** 2 < 1) break;
+            const dy = (r + 0.5) / rows - 0.46;
+            if ((dx / 0.36) ** 2 + (dy / 0.5) ** 2 < 1) break;
         }
         el.style.left = `${c * PITCH + PITCH / 2}px`;
         el.style.top = `${r * PITCH + PITCH / 2}px`;
-        el.style.setProperty("--tw-dur", `${(1.8 + Math.random() * 2.4).toFixed(2)}s`);
+        el.style.setProperty("--tw-dur", `${(2.6 + Math.random() * 3).toFixed(2)}s`);
     };
 
     for (let i = 0; i < COUNT; i++) {

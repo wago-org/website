@@ -377,3 +377,119 @@ body {
     display: none;
     width: 0;
 }
+
+/* ---- Large screens ----
+   Every size on the page is in px, so on 1440p/4K displays the 1080px column
+   reads as a small strip in the middle. Scale the whole page up in steps
+   instead of re-tuning each component. */
+@media (min-width: 1680px) {
+    body {
+        zoom: 1.15;
+    }
+}
+@media (min-width: 1920px) {
+    body {
+        zoom: 1.25;
+    }
+}
+@media (min-width: 2400px) {
+    body {
+        zoom: 1.45;
+    }
+}
+@media (min-width: 3200px) {
+    body {
+        zoom: 1.9;
+    }
+}
+
+/* Avoid one-word orphans ("wrapper.", "API") on wrapped headings. */
+.section__title,
+.split__title,
+.community__title {
+    text-wrap: balance;
+}
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+    .page {
+        padding-inline: 18px;
+    }
+    .nav {
+        padding: 16px 0;
+    }
+
+    /* Hero buttons stack in one column of equal width. */
+    .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: min(100%, 340px);
+    }
+    .hero__actions > .btn,
+    .hero__actions .install-split__trigger {
+        width: 100%;
+        justify-content: center;
+    }
+    .hero__actions > .install-split {
+        display: flex;
+    }
+    /* The opened install panel matches the button column, not the viewport. */
+    .hero__actions .install-split__panel {
+        min-width: 0;
+    }
+
+    /* Feature cards: icon beside the text instead of above it, so the eight
+       cards take about half the scroll they did. */
+    .features {
+        gap: 10px;
+    }
+    .fcard {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        column-gap: 14px;
+        align-items: start;
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+    .fcard__icon {
+        grid-row: span 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        margin: 0;
+    }
+    .fcard__icon svg {
+        width: 20px;
+        height: 20px;
+    }
+    .fcard__title {
+        font-size: 17px;
+        margin: 1px 0 4px;
+    }
+
+    .pkgs {
+        gap: 10px;
+    }
+    .pkgcard {
+        padding: 18px 16px;
+    }
+
+    .section {
+        margin-bottom: 64px;
+    }
+    .section__lead {
+        font-size: 16.5px;
+        margin-bottom: 32px;
+    }
+
+    /* Latency chart: keep "wago single-pass" on one line. */
+    .rank__row {
+        grid-template-columns: 112px 1fr 56px;
+    }
+    .rank__name {
+        flex-wrap: wrap;
+        column-gap: 5px;
+        row-gap: 0;
+    }
+}

@@ -99,12 +99,6 @@ body {
     width: 34px;
     height: 34px;
 }
-.brand__word {
-    display: block;
-    height: 25px;
-    width: auto;
-    margin-top: 9px; /* the g's descender hangs below the line */
-}
 .footer__brand .brand__mark {
     width: 32px;
     height: 32px;
@@ -388,7 +382,7 @@ body {
 }
 
 /* ---- Cross-site menu: the current site's name with a caret sits beside the
-   wordmark on wago.sh, docs.wago.sh, and plugins.wago.sh, and opens a menu of
+   logo on wago.sh, docs.wago.sh, and plugins.wago.sh, and opens a menu of
    all three. Keep the three copies in sync. ---- */
 .wago-sites {
     position: relative;
@@ -404,7 +398,7 @@ body {
     color: var(--text);
     font-family: var(--sans);
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
     list-style: none;
     cursor: pointer;
@@ -505,10 +499,6 @@ body {
     width: 34px;
     height: 34px;
 }
-.nav .brand__word {
-    height: 22px;
-    margin-top: 8px;
-}
 .nav__links {
     gap: 8px;
     font-size: 14px;
@@ -541,7 +531,6 @@ body {
     .nav__left {
         gap: 6px;
     }
-    .nav .brand__word,
     .nav .nav__cta {
         display: none;
     }

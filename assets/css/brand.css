@@ -387,57 +387,163 @@ body {
     width: 0;
 }
 
-/* ---- Cross-site switcher: the same Home / Docs / Plugins pill group sits next
-   to the logo on wago.sh, docs.wago.sh, and plugins.wago.sh. Keep the three
-   copies in sync. ---- */
-.nav__left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    min-width: 0;
-}
+/* ---- Cross-site menu: the current site's name with a caret sits beside the
+   wordmark on wago.sh, docs.wago.sh, and plugins.wago.sh, and opens a menu of
+   all three. Keep the three copies in sync. ---- */
 .wago-sites {
+    position: relative;
+    flex-shrink: 0;
+}
+.wago-sites__current {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 3px;
-    border: 1px solid var(--line-2);
+    gap: 9px;
+    height: 36px;
+    padding: 0 10px;
     border-radius: 999px;
+    color: var(--text);
     font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 400;
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+}
+.wago-sites__current::-webkit-details-marker {
+    display: none;
+}
+.wago-sites__current:hover,
+.wago-sites[open] .wago-sites__current {
+    background: var(--panel-2);
+}
+.wago-sites__current:focus-visible {
+    outline: 2px solid var(--lilac);
+    outline-offset: 2px;
+}
+.wago-sites__caret {
+    width: 10px;
+    height: 6px;
+    fill: currentColor;
+    transition: transform 0.15s ease;
+}
+.wago-sites[open] .wago-sites__caret {
+    transform: rotate(180deg);
+}
+.wago-sites__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 190px;
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.6);
 }
 .wago-sites__link {
-    padding: 7px 13px;
-    border-radius: 999px;
+    padding: 9px 12px;
+    border-radius: 9px;
     color: var(--text-dim);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.15s ease, background 0.15s ease;
 }
 .wago-sites__link:hover {
     color: var(--text);
+    background: var(--panel-2);
 }
 .wago-sites__link[aria-current="page"] {
     color: var(--text);
-    background: var(--panel-2);
 }
-@media (max-width: 560px) {
-    .nav__left {
+.wago-sites__link[aria-current="page"]::after {
+    content: " ✓";
+    color: var(--lilac);
+}
+
+/* ---- Shared navbar: wago.sh, docs.wago.sh, and plugins.wago.sh use the same
+   bar. 64px tall, full width, 24px gutters, sticky. Brand + site switcher on
+   the left, site actions on the right, and the theme toggle always last in
+   the far-right corner. Keep the three copies in sync. ---- */
+:root {
+    --nav-bg: rgba(11, 10, 16, 0.82);
+}
+:root[data-theme="light"] {
+    --nav-bg: rgba(251, 251, 253, 0.82);
+}
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 64px;
+    padding: 0 24px;
+    gap: 20px;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+.nav__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.nav .brand {
+    gap: 12px;
+}
+.nav .brand__mark {
+    width: 34px;
+    height: 34px;
+}
+.nav .brand__word {
+    height: 22px;
+    margin-top: 8px;
+}
+.nav__links {
+    gap: 8px;
+    font-size: 14px;
+}
+.nav__link {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+}
+.nav__cta {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    margin-left: 0;
+    padding: 0 16px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+}
+@media (max-width: 767px) {
+    .nav {
         gap: 10px;
+        padding: 0 14px;
     }
-    .nav__left .brand__word {
-        display: none;
+    .nav__left {
+        gap: 6px;
     }
-    .wago-sites__link {
-        padding: 7px 10px;
-    }
-    /* Phones: the switcher takes the room; GitHub stays in the footer. */
+    .nav .brand__word,
     .nav .nav__cta {
         display: none;
     }
-    .nav {
-        gap: 10px;
-    }
 }
+

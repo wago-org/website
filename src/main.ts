@@ -6,9 +6,11 @@ import { initInstallSplit } from "./install-split.js";
 import { initScrollSpy } from "./scrollspy.js";
 import { initTheme } from "./theme.js";
 import { initDots } from "./dots.js";
+import { initSiteMenu } from "./site-menu.js";
 
 function init(): void {
     initTheme();
+    initSiteMenu();
     initDots();
     normalizeRelativeBars();
     initTabs();

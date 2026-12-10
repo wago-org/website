@@ -58,73 +58,79 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 15.1 ms |
-| wasmer | singlepass | 25.0 ms |
-| wazy | compiler | 132 ms |
-| v8 | turboshaft | 132 ms |
-| wasmtime | cranelift | 192 ms |
-| wasmer | cranelift | 194 ms |
-| wazero | compiler | 198 ms |
+| wago single-pass |  | 13.3 ms |
+| wasmer | singlepass | 20.7 ms |
+| wazy | compiler | 113 ms |
+| v8 | turboshaft | 123 ms |
+| wasmtime | cranelift | 167 ms |
+| wazero | compiler | 169 ms |
+| wasmer | cranelift | 170 ms |
+| wavm | llvm | 4170 ms |
 
 ##### yyjson
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 10.1 ms |
-| v8 | turboshaft | 14.8 ms |
-| wasmer | singlepass | 16.6 ms |
-| wazy | compiler | 55.6 ms |
-| wazero | compiler | 73.6 ms |
-| wasmtime | cranelift | 89.8 ms |
-| wasmer | cranelift | 99.5 ms |
+| wago single-pass |  | 9.5 ms |
+| v8 | turboshaft | 13.0 ms |
+| wasmer | singlepass | 14.6 ms |
+| wazy | compiler | 49.5 ms |
+| wazero | compiler | 64.4 ms |
+| wasmtime | cranelift | 77.7 ms |
+| wasmer | cranelift | 86.7 ms |
+| wavm | llvm | 1713 ms |
 
 ##### utf8proc
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 3.5 ms |
-| wazy | compiler | 7.7 ms |
-| wasmer | singlepass | 9.2 ms |
-| wasmtime | cranelift | 9.5 ms |
-| wazero | compiler | 9.7 ms |
-| v8 | turboshaft | 11.5 ms |
-| wasmer | cranelift | 20.8 ms |
+| wago single-pass |  | 3.8 ms |
+| wazy | compiler | 7.3 ms |
+| wasmer | singlepass | 8.2 ms |
+| wasmtime | cranelift | 8.5 ms |
+| wazero | compiler | 9.1 ms |
+| v8 | turboshaft | 10.1 ms |
+| wasmer | cranelift | 17.3 ms |
+| wavm | llvm | 143 ms |
 
 ##### nanosvg
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 6.4 ms |
-| wasmer | singlepass | 10.3 ms |
-| v8 | turboshaft | 12.0 ms |
-| wasmtime | cranelift | 15.1 ms |
-| wazy | compiler | 18.4 ms |
-| wazero | compiler | 23.6 ms |
-| wasmer | cranelift | 36.3 ms |
+| wago single-pass |  | 6.3 ms |
+| wasmer | singlepass | 8.9 ms |
+| v8 | turboshaft | 10.5 ms |
+| wasmtime | cranelift | 11.9 ms |
+| wazy | compiler | 16.4 ms |
+| wazero | compiler | 21.3 ms |
+| wasmer | cranelift | 31.4 ms |
+| wavm | llvm | 706 ms |
 
 ##### libtommath
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 5.3 ms |
-| wasmer | singlepass | 9.1 ms |
-| v8 | turboshaft | 11.8 ms |
-| wasmtime | cranelift | 12.8 ms |
-| wazy | compiler | 13.2 ms |
-| wazero | compiler | 17.2 ms |
-| wasmer | cranelift | 38.4 ms |
+| wago single-pass |  | 5.2 ms |
+| wasmer | singlepass | 8.1 ms |
+| wasmtime | cranelift | 9.9 ms |
+| v8 | turboshaft | 10.3 ms |
+| wazy | compiler | 12.0 ms |
+| wazero | compiler | 15.4 ms |
+| wasmer | cranelift | 33.5 ms |
+| wavm | llvm | 707 ms |
 
 ##### coremark
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 33.0 ms |
-| wasmtime | cranelift | 34.4 ms |
-| v8 | turboshaft | 38.0 ms |
-| wasmer | cranelift | 43.7 ms |
-| wazy | compiler | 44.6 ms |
-| wazero | compiler | 57.9 ms |
-| wasmer | singlepass | 62.0 ms |
+| wago single-pass |  | 26.9 ms |
+| wasmtime | cranelift | 31.1 ms |
+| v8 | turboshaft | 33.0 ms |
+| wasmer | cranelift | 38.4 ms |
+| wazy | compiler | 39.9 ms |
+| wazero | compiler | 52.0 ms |
+| wasmer | singlepass | 54.5 ms |
+| wavm | llvm | 199 ms |
 
 ## Runtime and compiler comparisons
 

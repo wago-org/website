@@ -17,7 +17,7 @@
     "canonicalUrl": "https://wago.sh/data/facts.json",
     "source": {
       "repository": "https://github.com/wago-org/wago",
-      "ref": "main",
+      "ref": "25a59d50f50bfbe7f89cd5b17706fb767274274c",
       "commit": "25a59d50f50bfbe7f89cd5b17706fb767274274c",
       "commitUrl": "https://github.com/wago-org/wago/commit/25a59d50f50bfbe7f89cd5b17706fb767274274c"
     },
@@ -1290,37 +1290,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "15.1 ms"
+                  "value": "13.3 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "25.0 ms"
+                  "value": "20.7 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "132 ms"
+                  "value": "113 ms"
                 },
                 {
                   "runtime": "v8",
                   "executionMode": "turboshaft",
-                  "value": "132 ms"
+                  "value": "123 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "192 ms"
-                },
-                {
-                  "runtime": "wasmer",
-                  "executionMode": "cranelift",
-                  "value": "194 ms"
+                  "value": "167 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "198 ms"
+                  "value": "169 ms"
+                },
+                {
+                  "runtime": "wasmer",
+                  "executionMode": "cranelift",
+                  "value": "170 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "4170 ms"
                 }
               ]
             },
@@ -1331,37 +1336,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "10.1 ms"
+                  "value": "9.5 ms"
                 },
                 {
                   "runtime": "v8",
                   "executionMode": "turboshaft",
-                  "value": "14.8 ms"
+                  "value": "13.0 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "16.6 ms"
+                  "value": "14.6 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "55.6 ms"
+                  "value": "49.5 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "73.6 ms"
+                  "value": "64.4 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "89.8 ms"
+                  "value": "77.7 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "cranelift",
-                  "value": "99.5 ms"
+                  "value": "86.7 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "1713 ms"
                 }
               ]
             },
@@ -1372,37 +1382,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "3.5 ms"
+                  "value": "3.8 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "7.7 ms"
+                  "value": "7.3 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "9.2 ms"
+                  "value": "8.2 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "9.5 ms"
+                  "value": "8.5 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "9.7 ms"
+                  "value": "9.1 ms"
                 },
                 {
                   "runtime": "v8",
                   "executionMode": "turboshaft",
-                  "value": "11.5 ms"
+                  "value": "10.1 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "cranelift",
-                  "value": "20.8 ms"
+                  "value": "17.3 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "143 ms"
                 }
               ]
             },
@@ -1413,37 +1428,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "6.4 ms"
+                  "value": "6.3 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "10.3 ms"
+                  "value": "8.9 ms"
                 },
                 {
                   "runtime": "v8",
                   "executionMode": "turboshaft",
-                  "value": "12.0 ms"
+                  "value": "10.5 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "15.1 ms"
+                  "value": "11.9 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "18.4 ms"
+                  "value": "16.4 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "23.6 ms"
+                  "value": "21.3 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "cranelift",
-                  "value": "36.3 ms"
+                  "value": "31.4 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "706 ms"
                 }
               ]
             },
@@ -1454,37 +1474,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "5.3 ms"
+                  "value": "5.2 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "9.1 ms"
-                },
-                {
-                  "runtime": "v8",
-                  "executionMode": "turboshaft",
-                  "value": "11.8 ms"
+                  "value": "8.1 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "12.8 ms"
+                  "value": "9.9 ms"
+                },
+                {
+                  "runtime": "v8",
+                  "executionMode": "turboshaft",
+                  "value": "10.3 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "13.2 ms"
+                  "value": "12.0 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "17.2 ms"
+                  "value": "15.4 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "cranelift",
-                  "value": "38.4 ms"
+                  "value": "33.5 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "707 ms"
                 }
               ]
             },
@@ -1495,37 +1520,42 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "33.0 ms"
+                  "value": "26.9 ms"
                 },
                 {
                   "runtime": "wasmtime",
                   "executionMode": "cranelift",
-                  "value": "34.4 ms"
+                  "value": "31.1 ms"
                 },
                 {
                   "runtime": "v8",
                   "executionMode": "turboshaft",
-                  "value": "38.0 ms"
+                  "value": "33.0 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "cranelift",
-                  "value": "43.7 ms"
+                  "value": "38.4 ms"
                 },
                 {
                   "runtime": "wazy",
                   "executionMode": "compiler",
-                  "value": "44.6 ms"
+                  "value": "39.9 ms"
                 },
                 {
                   "runtime": "wazero",
                   "executionMode": "compiler",
-                  "value": "57.9 ms"
+                  "value": "52.0 ms"
                 },
                 {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
-                  "value": "62.0 ms"
+                  "value": "54.5 ms"
+                },
+                {
+                  "runtime": "wavm",
+                  "executionMode": "llvm",
+                  "value": "199 ms"
                 }
               ]
             }

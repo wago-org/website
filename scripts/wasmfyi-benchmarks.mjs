@@ -236,7 +236,7 @@ export function renderBenchmarks(index, benchmarks, escapeHtml) {
           ${panels}
         </div>
       </div></div>
-      <div class="vs__specs">${escapeHtml(`${os} · ${arch} · ${cpu.replace(/ [0-9]+-Core Processor$/, "")} · wago ${capture.version.slice(0, 9)} · ${capture.capturedAt.slice(0, 10)}`)}</div>
+      <div class="vs__specs">${escapeHtml(`${os} · ${arch} · ${cpu.replace(/ [0-9]+-Core Processor$/, "")} · wago ${capture.version.startsWith("v") ? capture.version : capture.version.slice(0, 9)} · ${capture.capturedAt.slice(0, 10)}`)}</div>
     </div>`;
   }
 

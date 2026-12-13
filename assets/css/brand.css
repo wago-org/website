@@ -219,6 +219,7 @@ body {
 
 @media (max-height: 720px) {
     .hero {
+        top: -6px;
         padding-block: 12px;
     }
     .hero__mark {

@@ -22,6 +22,8 @@
     align-self: start;
 }
 .hero {
+    position: relative;
+    top: -12px;
     display: flex;
     flex-direction: column;
     text-align: center;

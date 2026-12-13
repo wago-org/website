@@ -1,4 +1,5 @@
-const ORIGIN = "https://wasm.fyi";
+const ORIGIN = "https://stage.wasm.fyi";
+export const BENCHMARK_SOURCE = `${ORIGIN}/benchmarks/`;
 const HOSTS = [
   { arch: "amd64", os: "linux", cpu: "AMD Ryzen 7 7800X3D" },
   { arch: "arm64", os: "darwin", cpu: "Apple M4 Max" },
@@ -121,14 +122,18 @@ function summaryRows(categories) {
     }),
   }));
   const timings = categories.map(({ label, detail, bytes }) => pairedSummary(label, detail, bytes));
+  const execution = find("execution").detail;
+  const hostToWasm = execution.find((row) => row.label === "mechanisms/host-to-wasm-call");
+  const wasmToHost = execution.find((row) => row.label === "mechanisms/wasm-host-wasm-loop");
   const calls = [
-    ["mechanisms/host-to-wasm-call", "Host → Wasm"],
-    ["mechanisms/wasm-to-host-call", "Wasm → host"],
-  ].map(([id, label]) => {
-    const result = find("execution").detail.find((row) => row.label === id);
-    if (!result) return null;
-    return { label, workload: "Median per call", values: result.values };
-  });
+    hostToWasm && { label: "Host → Wasm", workload: "Median per call", values: hostToWasm.values },
+    wasmToHost?.values.length === 2 && {
+      label: "Wasm → host",
+      workload: "Per callback · steady loop",
+      // The benchmarks API reports the full invocation of 1,000,000 callbacks.
+      values: wasmToHost.values.map(({ engine, value }) => ({ engine, value: value / 1_000_000 })),
+    },
+  ];
   return [...timings, pairedSummary("Compile + instantiate", combined), ...calls].filter(Boolean);
 }
 
@@ -249,6 +254,6 @@ export function renderBenchmarks(index, benchmarks, escapeHtml) {
       <div class="vs__stage">${benchmarks.map(renderPlatform).join("\n")}</div>
     </div>
   </div>
-  <p class="vs__foot"><a href="${ORIGIN}/benchmarks/">View the results on wasm.fyi →</a></p>
+  <p class="vs__foot"><a href="${BENCHMARK_SOURCE}">View the results on stage.wasm.fyi →</a></p>
   `);
 }

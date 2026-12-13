@@ -7,7 +7,7 @@ import { access, readFile, writeFile } from "node:fs/promises";
 import { constants } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadBenchmarks, renderBenchmarks } from "./wasmfyi-benchmarks.mjs";
+import { BENCHMARK_SOURCE, loadBenchmarks, renderBenchmarks } from "./wasmfyi-benchmarks.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = join(ROOT, "index.html");
@@ -742,7 +742,7 @@ if (benchmarks) index = renderBenchmarks(index, benchmarks, escapeHtml);
 const startup = parseStartup(index);
 const performance = parsePerformance(index);
 if (benchmarks) {
-  performance.source = "https://wasm.fyi/benchmarks/";
+  performance.source = BENCHMARK_SOURCE;
   for (const { platform, revision, configurations } of benchmarks) {
     Object.assign(performance.architectures[platform.arch], { platform, revision, configurations });
   }

@@ -38,6 +38,7 @@
     --dot: rgba(255, 255, 255, 0.07);
     --twinkle: rgba(201, 191, 255, 0.32);
     --twinkle-glow: rgba(122, 102, 255, 0.18);
+    --statement-pulse: #bfb0ff;
 }
 
 :root[data-theme="light"] {
@@ -74,6 +75,7 @@
     --dot: rgba(40, 30, 90, 0.08);
     --twinkle: rgba(101, 79, 240, 0.26);
     --twinkle-glow: rgba(101, 79, 240, 0.1);
+    --statement-pulse: #604ad9;
 }
 
 /* One soft violet glow at the top of the page replaces the sparkle field. */
@@ -154,29 +156,19 @@ body {
 }
 
 /* ---- Hero ---- */
-.hero {
+.intro {
     position: relative;
-    padding-top: 72px;
-    padding-bottom: 120px; /* room before the features now that the editor and stats are gone */
-    overflow-x: clip; /* the dot grid is wider than the column; fade it, never scroll it */
+    isolation: isolate;
 }
 .hero__grid {
     position: absolute;
-    left: 50%;
-    top: -40px;
-    bottom: 0; /* reach down to the install buttons and fade out around them */
-    width: min(1200px, 140%);
-    transform: translateX(-50%);
-    z-index: 0;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
     background-image: radial-gradient(circle, var(--dot) 3.4px, transparent 3.8px);
     background-size: 20px 20px;
     -webkit-mask-image: radial-gradient(ellipse 46% 54% at 50% 46%, #000 42%, transparent 100%);
     mask-image: radial-gradient(ellipse 46% 54% at 50% 46%, #000 42%, transparent 100%);
-}
-.hero > :not(.hero__grid) {
-    position: relative;
-    z-index: 1;
 }
 .hero__mark {
     display: block;
@@ -225,6 +217,24 @@ body {
     font-weight: 500;
 }
 
+@media (max-height: 720px) {
+    .hero {
+        padding-block: 12px;
+    }
+    .hero__mark {
+        width: clamp(64px, 12vw, 76px);
+        margin-bottom: 16px;
+    }
+    .hero__title {
+        font-size: clamp(36px, 7vw, 62px);
+        margin-bottom: 16px;
+    }
+    .hero__sub {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+}
+
 /* ---- Section titles: lighter, tighter ---- */
 .section__title,
 .split__title,
@@ -259,17 +269,47 @@ body {
     border-color: var(--text-dim);
 }
 
-@media (max-width: 560px) {
-    .hero {
-        padding-bottom: 72px;
-    }
+.statement {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(44px, 7vw, 90px) 20px;
+    background:
+        linear-gradient(90deg, transparent, var(--line-2), transparent) top / min(30%, 168px) 1px no-repeat,
+        linear-gradient(90deg, transparent, var(--line-2), transparent) bottom / min(30%, 168px) 1px no-repeat;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .hero__twinkle {
-        animation: none;
-    }
-
+.statement__grid {
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--dot) 1.5px, transparent 2px);
+    background-size: 16px 16px;
+    mask-image: radial-gradient(ellipse, #000, transparent 72%);
+}
+.statement__pulses {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.statement__text {
+    margin: 0 auto;
+    max-width: 33ch;
+    font-size: clamp(30px, 5.4vw, 58px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.042em;
+    text-align: center;
+    text-wrap: balance;
+}
+.statement__accent {
+    color: var(--lilac);
+}
+.statement__closing {
+    display: block;
+    margin-top: 0.18em;
+    color: var(--text-dim);
+    font-size: 0.82em;
 }
 
 /* ---- Footer: let the links wrap on phones instead of pushing the page sideways ---- */
@@ -278,92 +318,7 @@ body {
     row-gap: 10px;
 }
 
-/* Install card: one terminal-style card with the CLI or Go steps per tab,
-   comments between steps, and the quick start link as its footer. */
-.install-card .term {
-    padding: 10px 0 6px;
-}
-.install-card .term__c,
-.install-card .term__out {
-    margin: 0;
-    padding: 0 17px;
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.7;
-}
-.install-card .term__c {
-    color: var(--faint);
-    margin-top: 8px;
-}
-.install-card .term__out {
-    color: var(--green);
-    padding-bottom: 8px;
-}
-.install-card .term__row {
-    position: relative;
-}
-.install-card .term__row .pane__body {
-    padding-top: 2px;
-    padding-bottom: 2px;
-    white-space: pre;
-}
-.install-card .install-command__copy {
-    top: 1px;
-}
-.install-card .term__row:not(:has(.copybtn)) .pane__body {
-    padding-right: 17px;
-}
-.install-card__foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 17px;
-    border-top: 1px solid var(--line);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-.install-card__foot:hover {
-    background: var(--panel-2);
-    color: var(--lilac);
-}
-/* A long command scrolls under the copy button, so give the button the pane's
-   own background instead of letting the text show through it. */
-.install-card .install-command__copy {
-    background: var(--bg-deep);
-}
-@media (max-width: 560px) {
-    .install-card .term__row .pane__body,
-    .install-card .term__c,
-    .install-card .term__out {
-        font-size: 12px;
-    }
-}
-/* Command and copy button side by side: the command scrolls on its own and
-   never runs under the button. */
-.install-card .term__row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-right: 17px;
-}
-.install-card .term__row .pane__body {
-    flex: 1;
-    min-width: 0;
-    padding-right: 0;
-    scrollbar-width: none;
-}
-.install-card .term__row .pane__body::-webkit-scrollbar {
-    display: none;
-}
-.install-card .install-command__copy {
-    position: static;
-    flex: none;
-}
-
-/* ---- Runtime Statistics: every tab's scroll box is exactly as tall as the
+/* ---- Performance tabs: each scroll box is exactly as tall as the
    General summary, so General shows all its rows with no scroll and the longer
    tabs scroll within the same frame. --vs-panel-h is measured in src/tabs.ts. */
 .vs__main > .vs__panel:not([hidden]) {

@@ -1,7 +1,7 @@
-const ORIGIN = "https://stage.wasm.fyi";
+const ORIGIN = "https://wasm.fyi";
 export const BENCHMARK_SOURCE = `${ORIGIN}/benchmarks/`;
 const HOSTS = [
-  { arch: "amd64", os: "linux", cpu: "AMD Ryzen 7 7800X3D" },
+  { arch: "amd64", os: "linux", cpu: "AMD Ryzen 9 5950X" },
   { arch: "arm64", os: "darwin", cpu: "Apple M4 Max" },
 ];
 const ENGINE_IDS = new Set(["wago-go", "wago", "wazero"]);
@@ -130,8 +130,7 @@ function summaryRows(categories) {
     wasmToHost?.values.length === 2 && {
       label: "Wasm → host",
       workload: "Per callback · steady loop",
-      // The benchmarks API reports the full invocation of 1,000,000 callbacks.
-      values: wasmToHost.values.map(({ engine, value }) => ({ engine, value: value / 1_000_000 })),
+      values: wasmToHost.values,
     },
   ];
   return [...timings, pairedSummary("Compile + instantiate", combined), ...calls].filter(Boolean);
@@ -246,7 +245,7 @@ export function renderBenchmarks(index, benchmarks, escapeHtml) {
   }
 
   const controls = benchmarks.map(({ platform: { arch } }, i) => tab(`arch-tab-${arch}`, `arch-panel-${arch}`, arch, i === 0, "vs__archbtn")).join("\n");
-  const section = /(<section id="performance" class="section">[\s\S]*?)(<div class="vs">[\s\S]*?)(?=<\/section>)/;
+  const section = /(<section id="performance" class="section">[\s\S]*?)(<div class="vs(?:\s+vs--wasmfyi)?">[\s\S]*?)(?=<\/section>)/;
   if (!section.test(index)) throw new Error("index.html: missing performance section");
   return index.replace(section, (_match, heading) => `${heading}<div class="vs vs--wasmfyi">
     <div class="vs__body">
@@ -254,6 +253,6 @@ export function renderBenchmarks(index, benchmarks, escapeHtml) {
       <div class="vs__stage">${benchmarks.map(renderPlatform).join("\n")}</div>
     </div>
   </div>
-  <p class="vs__foot"><a href="${BENCHMARK_SOURCE}">View the results on stage.wasm.fyi →</a></p>
+  <p class="vs__foot"><a href="${BENCHMARK_SOURCE}">View the results on wasm.fyi →</a></p>
   `);
 }

@@ -46,7 +46,6 @@ function normalizeHomepageClaims(index) {
   const modes = {
     wago: "single-pass",
     wazero: "compiler",
-    wasmtime: "cranelift",
     v8: "turboshaft",
     wamr: "compiler",
     wasmi: "interpreter",

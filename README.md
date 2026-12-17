@@ -7,7 +7,7 @@ made for Go. Served at
 A small static site: plain HTML + CSS, with the interactive bits written in
 **TypeScript** and compiled to ES modules by `tsc` (no bundler, no framework).
 Conformance and feature statuses come from Wago's published reports. The
-runtime performance charts are generated from [wasm.fyi staging](https://stage.wasm.fyi/)
+runtime performance charts are generated from [wasm.fyi](https://wasm.fyi/)
 each time the site builds.
 
 ## Layout
@@ -81,7 +81,7 @@ Other scripts:
   `v1/providers.schema.json`.
 - `npm run sync:check` - fail when any generated artifact is stale.
 - `npm run build` - validate the checked-in data, compile TypeScript, and bake
-  the latest runtime performance data from wasm.fyi staging into `dist/`.
+  the latest runtime performance data from wasm.fyi into `dist/`.
 
 ## Wago data sync (the single source of truth)
 
@@ -122,8 +122,8 @@ JavaScript animates those values when they come into view.
 
 ### Runtime performance builds
 
-Each build reads the latest AMD Ryzen 7 7800X3D and Apple M4 Max results with
-both Wago and wazero from the staging API. It matches rows by workload and binary, and calculates the
+Each build reads the latest AMD Ryzen 9 5950X and Apple M4 Max results with
+both Wago and wazero from the wasm.fyi API. It matches rows by workload and binary, and calculates the
 geometric means from workloads measured across all engines shown for that
 metric. The generated HTML, `data/project.json`, and LLM metadata share that
 snapshot. The end-to-end chart uses the separate Wago whole-process capture.

@@ -60,7 +60,7 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 | --- | --- | ---: |
 | wasmtime | winch | 10.9 ms |
 | wasmer | singlepass | 18.7 ms |
-| wago single-pass |  | 29.4 ms |
+| wago single-pass |  | 25.4 ms |
 | wasmtime | cranelift | 107 ms |
 | wazero | compiler | 112 ms |
 | v8 | turboshaft | 113 ms |
@@ -72,8 +72,8 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 | Runtime | Mode | Result |
 | --- | --- | ---: |
 | wasmtime | winch | 9.6 ms |
+| wago single-pass |  | 14.0 ms |
 | v8 | turboshaft | 14.6 ms |
-| wago single-pass |  | 14.6 ms |
 | wasmer | singlepass | 14.6 ms |
 | wazero | compiler | 41.5 ms |
 | wazy | compiler | 52.2 ms |
@@ -85,7 +85,7 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 | Runtime | Mode | Result |
 | --- | --- | ---: |
 | wasmtime | winch | 5.6 ms |
-| wago single-pass |  | 6.0 ms |
+| wago single-pass |  | 5.7 ms |
 | wazero | compiler | 7.4 ms |
 | wazy | compiler | 7.7 ms |
 | wasmtime | cranelift | 7.9 ms |
@@ -101,9 +101,9 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 | wasmtime | cranelift | 10.5 ms |
 | wasmer | singlepass | 12.8 ms |
 | v8 | turboshaft | 13.4 ms |
+| wago single-pass |  | 13.9 ms |
 | wazero | compiler | 16.9 ms |
 | wazy | compiler | 21.7 ms |
-| wago single-pass |  | 22.3 ms |
 | wasmer | cranelift | 28.1 ms |
 
 ##### libtommath
@@ -112,10 +112,10 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 | --- | --- | ---: |
 | wasmtime | winch | 7.9 ms |
 | wasmtime | cranelift | 8.9 ms |
+| wago single-pass |  | 11.3 ms |
 | wasmer | singlepass | 12.2 ms |
 | wazero | compiler | 13.0 ms |
 | v8 | turboshaft | 13.4 ms |
-| wago single-pass |  | 13.6 ms |
 | wazy | compiler | 15.2 ms |
 | wasmer | cranelift | 27.6 ms |
 
@@ -123,7 +123,7 @@ Definition: Whole-process spawn-to-exit wall-clock latency.
 
 | Runtime | Mode | Result |
 | --- | --- | ---: |
-| wago single-pass |  | 27.8 ms |
+| wago single-pass |  | 28.2 ms |
 | wasmtime | cranelift | 29.6 ms |
 | wazy | compiler | 34.7 ms |
 | v8 | turboshaft | 36.9 ms |

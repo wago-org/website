@@ -1300,7 +1300,7 @@
                 },
                 {
                   "runtime": "wago single-pass",
-                  "value": "29.4 ms"
+                  "value": "25.4 ms"
                 },
                 {
                   "runtime": "wasmtime",
@@ -1340,12 +1340,12 @@
                   "value": "9.6 ms"
                 },
                 {
-                  "runtime": "v8",
-                  "executionMode": "turboshaft",
-                  "value": "14.6 ms"
+                  "runtime": "wago single-pass",
+                  "value": "14.0 ms"
                 },
                 {
-                  "runtime": "wago single-pass",
+                  "runtime": "v8",
+                  "executionMode": "turboshaft",
                   "value": "14.6 ms"
                 },
                 {
@@ -1387,7 +1387,7 @@
                 },
                 {
                   "runtime": "wago single-pass",
-                  "value": "6.0 ms"
+                  "value": "5.7 ms"
                 },
                 {
                   "runtime": "wazero",
@@ -1447,6 +1447,10 @@
                   "value": "13.4 ms"
                 },
                 {
+                  "runtime": "wago single-pass",
+                  "value": "13.9 ms"
+                },
+                {
                   "runtime": "wazero",
                   "executionMode": "compiler",
                   "value": "16.9 ms"
@@ -1455,10 +1459,6 @@
                   "runtime": "wazy",
                   "executionMode": "compiler",
                   "value": "21.7 ms"
-                },
-                {
-                  "runtime": "wago single-pass",
-                  "value": "22.3 ms"
                 },
                 {
                   "runtime": "wasmer",
@@ -1483,6 +1483,10 @@
                   "value": "8.9 ms"
                 },
                 {
+                  "runtime": "wago single-pass",
+                  "value": "11.3 ms"
+                },
+                {
                   "runtime": "wasmer",
                   "executionMode": "singlepass",
                   "value": "12.2 ms"
@@ -1496,10 +1500,6 @@
                   "runtime": "v8",
                   "executionMode": "turboshaft",
                   "value": "13.4 ms"
-                },
-                {
-                  "runtime": "wago single-pass",
-                  "value": "13.6 ms"
                 },
                 {
                   "runtime": "wazy",
@@ -1520,7 +1520,7 @@
               "results": [
                 {
                   "runtime": "wago single-pass",
-                  "value": "27.8 ms"
+                  "value": "28.2 ms"
                 },
                 {
                   "runtime": "wasmtime",
